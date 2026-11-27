@@ -25,13 +25,48 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
+        #designCanvas { isolation: isolate; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .font-mono-code { font-family: 'JetBrains Mono', monospace; }
         .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
 
-        .canvas-grid-dark { background-size: 24px 24px; background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px); }
-        .canvas-grid-light { background-size: 24px 24px; background-image: radial-gradient(circle, rgba(0,0,0,0.15) 1px, transparent 1px); }
+        /* ---------- Header: every control shares one height (36px), one gap (8px), no wrapping ---------- */
+        .hb, .seg, .seg-btn, .hname, .hsave, .hchip { box-sizing: border-box; }
+        .hb { height: 36px; min-width: 36px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0;
+              white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1; border-radius: 10px; border: 1px solid #1e293b; background: #0f172a; color: #cbd5e1;
+              transition: background-color .15s, color .15s, border-color .15s; }
+        .hb:hover { background: #1e293b; color: #fff; }
+        .hb i { font-size: 12px; width: 14px; text-align: center; line-height: 1; }
+        .hb-sq { width: 36px; padding: 0; }
+        .hb-ok { background: rgba(16,185,129,.10); border-color: rgba(16,185,129,.25); color: #6ee7b7; }
+        .hb-ok:hover { background: rgba(16,185,129,.20); color: #a7f3d0; }
+        .hb-info { background: rgba(6,182,212,.10); border-color: rgba(6,182,212,.25); color: #67e8f9; }
+        .hb-info:hover { background: rgba(6,182,212,.20); color: #a5f3fc; }
+        .hb-danger { background: rgba(244,63,94,.10); border-color: rgba(244,63,94,.25); color: #fb7185; }
+        .hb-danger:hover { background: rgba(244,63,94,.20); color: #fda4af; }
+        .hb-primary { background: #4f46e5; border-color: #6366f1; color: #fff; box-shadow: 0 0 20px -3px rgba(99,102,241,.35); }
+        .hb-primary:hover { background: #6366f1; }
+        .seg { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 2px; flex-shrink: 0; border-radius: 12px; background: rgba(15,23,42,.9); border: 1px solid #1e293b; }
+        .seg-btn { height: 30px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; font-size: 12px; font-weight: 500;
+                   line-height: 1; border-radius: 9px; color: #94a3b8; border: 1px solid transparent; transition: background-color .15s, color .15s; }
+        .seg-btn i { font-size: 12px; width: 14px; text-align: center; line-height: 1; }
+        .seg-btn:hover { color: #fff; }
+        .seg-btn.active { background: #1e293b; color: #818cf8; border-color: rgba(51,65,85,.6); }
+        .seg-sep { width: 1px; height: 16px; background: #1e293b; margin: 0 2px; flex-shrink: 0; }
+        .hname { height: 36px; min-width: 56px; max-width: 150px; padding: 0 8px; display: none; align-items: center; font-size: 12px; font-weight: 500; line-height: 1;
+                 color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 10px; flex: 0 1 auto; }
+        .hname:hover { color: #fff; background: #0f172a; }
+        .hsave { display: none; align-items: center; height: 36px; font: 500 10px 'JetBrains Mono', monospace; color: #64748b; white-space: nowrap; flex-shrink: 0; }
+        .hchip { display: none; align-items: center; height: 36px; font-size: 10px; color: #94a3b8; max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
+        .l-xl, .l-2xl { display: none; }
+        .h-md { display: none !important; }
+        @media (min-width: 768px)  { .h-md { display: inline-flex !important; } .hname { display: inline-flex; } }
+        @media (min-width: 1280px) { .l-xl { display: inline; } }
+        @media (min-width: 1536px) { .l-2xl { display: inline; } .l-2xl-block { display: block !important; } .hsave, .hchip { display: inline-flex; } }
+        .l-2xl-block { display: none; }
+        @media (min-width: 1536px) { .hb-sq:has(.l-2xl) { width: auto; padding: 0 12px; } }
 
         /* Canvas interaction states (editor-only classes, never exported) */
         .editable-selected { outline: 1.5px solid rgba(99,102,241,.6) !important; outline-offset: 1px; }
@@ -109,48 +144,53 @@
 </head>
 <body class="bg-slate-950 text-slate-100 h-full flex flex-col overflow-hidden select-none">
 
-    <header class="bg-slate-950/90 backdrop-blur border-b border-slate-800/80 px-4 py-2.5 flex items-center justify-between shrink-0 z-30">
-        <div class="flex items-center space-x-3">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 p-[1px] shadow-glow-indigo">
+    <header class="bg-slate-950/90 backdrop-blur border-b border-slate-800/80 px-4 h-14 flex items-center gap-4 shrink-0 z-30">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 shrink-0">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 p-[1px] shadow-glow-indigo shrink-0">
                 <div class="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center text-indigo-400">
                     <i class="fa-solid fa-code text-xs"></i>
                 </div>
             </div>
-            <div>
+            <div class="leading-tight whitespace-nowrap">
                 <div class="flex items-center gap-2">
                     <h1 class="font-bold text-sm tracking-tight text-white">UICraft <span class="text-indigo-400">Pro</span></h1>
-                    <span class="text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">v3.0 Undo/Redo &amp; Free Transform</span>
+                    <span class="l-2xl-block text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">v3.0 Undo/Redo &amp; Free Transform</span>
                 </div>
-                <p class="text-[11px] text-slate-400">Interactive Visual Designer &amp; 1:1 Code Generator</p>
+                <p class="l-2xl-block text-[11px] text-slate-400">Interactive Visual Designer &amp; 1:1 Code Generator</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-2 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
-            <button onclick="setCanvasViewport('desktop')" id="vp-desktop" class="px-2.5 py-1 text-xs rounded-lg font-medium bg-slate-800 text-indigo-400 border border-slate-700/60 transition flex items-center gap-1.5">
-                <i class="fa-solid fa-desktop text-[11px]"></i> <span class="hidden sm:inline">Desktop</span>
+        <!-- Viewport + canvas theme -->
+        <div class="seg ml-auto">
+            <button onclick="setCanvasViewport('desktop')" id="vp-desktop" class="seg-btn active" title="Desktop">
+                <i class="fa-solid fa-desktop"></i><span class="l-xl">Desktop</span>
             </button>
-            <button onclick="setCanvasViewport('tablet')" id="vp-tablet" class="px-2.5 py-1 text-xs rounded-lg font-medium text-slate-400 hover:text-white transition flex items-center gap-1.5">
-                <i class="fa-solid fa-tablet-screen-button text-[11px]"></i> <span class="hidden sm:inline">Tablet</span>
+            <button onclick="setCanvasViewport('tablet')" id="vp-tablet" class="seg-btn" title="Tablet">
+                <i class="fa-solid fa-tablet-screen-button"></i><span class="l-xl">Tablet</span>
             </button>
-            <button onclick="setCanvasViewport('mobile')" id="vp-mobile" class="px-2.5 py-1 text-xs rounded-lg font-medium text-slate-400 hover:text-white transition flex items-center gap-1.5">
-                <i class="fa-solid fa-mobile-screen-button text-[11px]"></i> <span class="hidden sm:inline">Mobile</span>
+            <button onclick="setCanvasViewport('mobile')" id="vp-mobile" class="seg-btn" title="Mobile">
+                <i class="fa-solid fa-mobile-screen-button"></i><span class="l-xl">Mobile</span>
             </button>
-            <div class="h-4 w-[1px] bg-slate-800 mx-1"></div>
-            <button onclick="toggleCanvasTheme()" id="btn-canvas-theme" class="px-2.5 py-1 text-xs rounded-lg font-medium text-slate-400 hover:text-white transition flex items-center gap-1.5">
-                <i class="fa-solid fa-moon text-[11px]" id="theme-icon"></i> <span class="hidden md:inline" id="theme-text">Dark Canvas</span>
+            <span class="seg-sep"></span>
+            <button onclick="toggleCanvasTheme()" id="btn-canvas-theme" class="seg-btn" title="Toggle canvas theme">
+                <i class="fa-solid fa-moon" id="theme-icon"></i><span class="l-xl" id="theme-text">Dark Canvas</span>
             </button>
         </div>
 
-        <div class="flex items-center space-x-2">
-            <button onclick="loadPreset('saas')" class="text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-lg transition hidden md:flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i> Sample SaaS
-            </button>
-            <button onclick="clearCanvas()" class="text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5" title="Reset canvas (can be undone)">
-                <i class="fa-solid fa-trash-can text-xs"></i> Reset
-            </button>
-            <button onclick="openStackModal()" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-3.5 py-1.5 rounded-lg shadow-glow-indigo transition flex items-center gap-1.5">
-                <i class="fa-brands fa-github text-xs"></i> Dev Stack
-            </button>
+        <!-- Project actions -->
+        <div class="flex items-center gap-2 min-w-0 shrink">
+            <button onclick="toggleHistory()" class="hb hb-sq" title="Saved websites"><i class="fa-solid fa-clock-rotate-left text-indigo-400"></i><span class="l-2xl">History</span></button>
+            <button onclick="newProject(false)" class="hb hb-sq" title="New website"><i class="fa-solid fa-plus text-emerald-400"></i></button>
+            <button id="projName" onclick="renameProject()" class="hname" title="Rename project">Project</button>
+            <span id="saveState" class="hsave"></span>
+            <button onclick="saveProject(false)" class="hb hb-ok" title="Save (Ctrl+S)"><i class="fa-solid fa-floppy-disk"></i><span class="l-xl">Save</span></button>
+            <button onclick="downloadZip()" class="hb hb-info" title="Download project as ZIP"><i class="fa-solid fa-file-zipper"></i><span class="l-xl">ZIP</span></button>
+            <button onclick="loadPreset('saas')" class="hb h-md" title="Load the Sample SaaS page"><i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i><span class="l-2xl">Sample SaaS</span></button>
+            <button onclick="clearCanvas()" class="hb hb-danger" title="Reset canvas (can be undone)"><i class="fa-solid fa-trash-can"></i><span class="l-2xl">Reset</span></button>
+            <button onclick="openStackModal()" class="hb hb-primary" title="Dev Stack"><i class="fa-brands fa-github"></i><span>Dev Stack</span></button>
+            <span id="userChip" class="hchip"></span>
+            <button onclick="logout()" class="hb hb-sq" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
         </div>
     </header>
 
@@ -235,6 +275,7 @@
             </div>
 
             <div id="panel-grid" class="flex-1 overflow-y-auto p-3 space-y-3 hidden">
+                <div id="gridTarget" class="flex items-center gap-2 text-[11px] rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-2 text-slate-400"></div>
                 <div id="gridTypes" class="grid grid-cols-3 gap-2"></div>
                 <div class="space-y-2 text-[11px] text-slate-400">
                     <label class="block">Cell size <span id="gSizeV"></span><input id="gSize" type="range" min="4" max="96" value="24" oninput="gridChange()" class="w-full"></label>
@@ -246,7 +287,7 @@
                     <div class="flex items-center gap-2"><input id="gColor" type="color" value="#6366f1" oninput="gridChange()" class="w-7 h-7 rounded border-0 bg-transparent"><input id="gOpacity" type="range" min="5" max="100" value="30" oninput="gridChange()" class="flex-1" title="Grid opacity"></div>
                     <select id="gFront" onchange="gridChange()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200"><option value="0">Show behind content</option><option value="1">Show above content</option></select>
                     <label class="flex items-center gap-2"><input id="gSnap" type="checkbox" onchange="gridChange()"> Snap movement to cell size</label>
-                    <p class="text-slate-500">The grid is a guide only — it is never included in the exported code.</p>
+                    <p class="text-slate-500">The grid is placed inside the selected element only (not the whole page) and is included in the generated HTML / React / Vue code. Pick “No grid” to remove it.</p>
                 </div>
             </div>
 
@@ -273,6 +314,11 @@
         <!-- CENTER PANEL -->
         <div class="flex-1 flex flex-col bg-slate-950 relative min-w-0">
 
+            <div class="flex items-center gap-1.5 px-3 py-1 border-b border-slate-800/80 bg-slate-950 shrink-0 text-xs overflow-x-auto">
+                <i class="fa-regular fa-file text-slate-500"></i>
+                <div id="pageTabs" class="flex items-center gap-1.5"></div>
+                <button onclick="addPage()" class="fb" title="Add page"><i class="fa-solid fa-plus"></i></button>
+            </div>
             <!-- Canvas toolbar: undo / redo / zoom / snap / focus -->
             <div id="canvasToolbar" class="flex items-center gap-2 px-3 py-1.5 border-b border-slate-800/80 bg-slate-950 shrink-0 text-xs relative z-30">
                 <div class="flex items-center gap-1">
@@ -312,6 +358,7 @@
 
             <!-- Text formatting / arrange bar -->
             <div id="formatBar" onpointerdown="fmtHold(event)" class="flex items-center gap-1.5 px-3 py-1 border-b border-slate-800/80 bg-slate-950 shrink-0 text-xs overflow-x-auto relative z-20">
+                <button class="fb" onclick="addText()" title="Insert new text (or double-click empty canvas)"><i class="fa-solid fa-font"></i> + Text</button>
                 <select id="fmtFont" onchange="fmtFont(this.value)" class="fsel w-36" title="Font style"></select>
                 <input id="fmtSize" type="number" min="6" max="300" list="fmtSizes" onchange="fmtSize(this.value)" class="fsel w-14" title="Font size (px)">
                 <datalist id="fmtSizes"><option value="10"><option value="12"><option value="14"><option value="16"><option value="18"><option value="20"><option value="24"><option value="32"><option value="48"><option value="64"><option value="96"></datalist>
@@ -335,7 +382,7 @@
             </div>
 
             <!-- Canvas -->
-            <div class="flex-1 overflow-auto p-6 canvas-grid-dark flex items-start justify-center relative" id="canvasWrapper">
+            <div class="flex-1 overflow-auto p-6 flex items-start justify-center relative" id="canvasWrapper">
                 <div id="designCanvas" class="bg-slate-900 text-slate-100 rounded-2xl shadow-2xl min-h-[550px] w-full p-6 relative flex flex-col gap-4 border border-slate-800/80 shrink-0">
                     <div id="emptyCanvasHint" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 border-2 border-dashed border-slate-800 rounded-2xl p-6 pointer-events-none hidden">
                         <div class="w-12 h-12 rounded-2xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center text-indigo-400 text-xl mb-3 shadow-glow-indigo">
@@ -344,7 +391,6 @@
                         <p class="font-semibold text-slate-300 text-sm">Interactive Visual Canvas</p>
                         <p class="text-xs text-slate-500 text-center max-w-xs mt-1">Select components or icons from the left sidebar. Double-click any text directly on the page to edit inline!</p>
                     </div>
-                    <div id="gridOverlay" class="absolute inset-0 pointer-events-none rounded-2xl overflow-hidden" style="display:none;z-index:0"></div>
                 </div>
 
                 <!-- Selection overlay -->
@@ -477,7 +523,9 @@
                     <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Rotate (deg)</label><input id="propRot" type="number" step="1" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
                     <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Opacity <span id="propOpacityV"></span></label><input id="propOpacity" type="range" min="0" max="100" value="100" oninput="setOpacity(this.value)" class="w-full mt-1.5"></div>
                     <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Border (px)</label><input id="propBorderW" type="number" min="0" max="40" oninput="setBorder()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
-                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Border colour</label><input id="propBorderC" type="color" value="#94a3b8" oninput="setBorder()" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent"></div>
+                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Border colour</label><input id="propBorderC" type="color" value="#94a3b8" oninput="setBorder(true)" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent"></div>
+                    <div class="col-span-2 md:col-span-6 border-t border-slate-800/80 pt-2 text-[11px] font-bold text-slate-300 uppercase tracking-wider"><i class="fa-solid fa-circle-half-stroke text-cyan-400"></i> Shadow — box &amp; text</div>
+                    <div><label class="block text-[11px] text-slate-400 mb-1">Direction (deg)</label><input id="shAng" type="number" value="90" step="15" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Distance (px)</label><input id="shDist" type="number" value="0" min="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Blur (px)</label><input id="shB" type="number" value="0" min="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Spread (px)</label><input id="shS" type="number" value="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Intensity %</label><input id="shO" type="range" min="0" max="100" value="40" oninput="setShadow()" class="w-full mt-1"></div><div><label class="block text-[11px] text-slate-400 mb-1">Shadow colour</label><input id="shC" type="color" value="#000000" oninput="setShadow()" class="w-7 h-7 rounded border-0 bg-transparent"></div><div><label class="block text-[11px] text-slate-400 mb-1">Text shadow dist</label><input id="tsD" type="number" value="0" min="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Text blur (px)</label><input id="tsB" type="number" value="0" min="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Text shadow colour</label><input id="tsC" type="color" value="#000000" oninput="setShadow()" class="w-7 h-7 rounded border-0 bg-transparent"></div>
                 </div>
             </div>
         </div>
@@ -517,6 +565,29 @@
         </div>
     </div>
 
+    
+    <div id="authScreen" class="hidden fixed inset-0 z-[60] bg-slate-950 flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl select-text">
+            <div class="flex items-center gap-2 mb-1"><i class="fa-solid fa-code text-indigo-400"></i><span class="font-bold text-white">UICraft <span class="text-indigo-400">Pro</span></span></div>
+            <h2 id="aTitle" class="text-lg font-bold text-white mb-4">Welcome back</h2>
+            <div class="space-y-2.5 text-xs">
+                <input id="aEmail" type="email" autocomplete="email" placeholder="Email" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+                <input id="aPass" type="password" autocomplete="current-password" placeholder="Password (min 8 characters)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+                <div id="aPass2Wrap" class="hidden"><input id="aPass2" type="password" autocomplete="new-password" placeholder="Confirm password" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500"></div>
+                <p id="aErr" class="text-rose-400 min-h-[16px]"></p>
+                <button id="aSubmit" onclick="authSubmit()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl">Sign in</button>
+                <div class="flex items-center gap-2 text-slate-600"><span class="flex-1 h-px bg-slate-800"></span>or<span class="flex-1 h-px bg-slate-800"></span></div>
+                <button onclick="oauth('Google')" class="w-full py-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 rounded-xl flex items-center justify-center gap-2"><i class="fa-brands fa-google text-rose-400"></i> Continue with Google</button>
+                <button onclick="oauth('GitHub')" class="w-full py-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 rounded-xl flex items-center justify-center gap-2"><i class="fa-brands fa-github"></i> Continue with GitHub</button>
+                <button id="aSwitch" onclick="authMode(AUTH_MODE==='in'?'up':'in')" class="w-full text-slate-400 pt-1"></button>
+            </div>
+        </div>
+    </div>
+    <div id="histDrawer" class="hidden fixed left-3 top-14 z-40 w-72 max-h-[70vh] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-2 flex flex-col">
+        <div class="flex items-center justify-between px-2 py-1"><span class="text-[11px] uppercase tracking-wider text-slate-400">Your websites</span>
+            <button onclick="newProject(false)" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-2 py-1"><i class="fa-solid fa-plus"></i> New</button></div>
+        <div id="histList" class="overflow-y-auto space-y-0.5"></div>
+    </div>
     <div id="toastNotif" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-2 backdrop-blur shadow-lg hidden">
         <i class="fa-solid fa-circle-check"></i> <span id="toastMsg"></span>
     </div>
@@ -853,7 +924,7 @@
         H.stack.push(s);
         if (H.stack.length > H.max) H.stack.shift();
         H.i = H.stack.length - 1;
-        updateHistoryUI();
+        updateHistoryUI(); scheduleAutosave();
     }
     function scheduleCommit(label) {
         if (H.depth > 0) return;
@@ -1529,9 +1600,7 @@
         viewport = mode;
         const btns = { desktop: 'vp-desktop', tablet: 'vp-tablet', mobile: 'vp-mobile' };
         Object.keys(btns).forEach(k => {
-            $(btns[k]).className = k === mode
-                ? 'px-2.5 py-1 text-xs rounded-lg font-medium bg-slate-800 text-indigo-400 border border-slate-700/60 transition flex items-center gap-1.5'
-                : 'px-2.5 py-1 text-xs rounded-lg font-medium text-slate-400 hover:text-white transition flex items-center gap-1.5';
+            $(btns[k]).className = 'seg-btn' + (k === mode ? ' active' : '');
         });
         applyZoomLayout();
     }
@@ -1541,8 +1610,7 @@
         canvasTheme = theme;
         const dark = ['bg-slate-900', 'text-slate-100', 'border-slate-800/80'], light = ['bg-white', 'text-slate-900', 'border-slate-200'];
         canvas.classList.remove(...(theme === 'dark' ? light : dark)); canvas.classList.add(...(theme === 'dark' ? dark : light));
-        wrapperEl.classList.toggle('canvas-grid-dark', theme === 'dark'); wrapperEl.classList.toggle('canvas-grid-light', theme !== 'dark');
-        $('theme-icon').className = theme === 'dark' ? 'fa-solid fa-moon text-[11px]' : 'fa-solid fa-sun text-[11px] text-amber-400';
+        $('theme-icon').className = theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun text-amber-400';
         $('theme-text').textContent = theme === 'dark' ? 'Dark Canvas' : 'Light Canvas';
     }
     function toggleCanvasTheme() { applyTheme(canvasTheme === 'dark' ? 'light' : 'dark'); commit('Toggle canvas theme'); }
@@ -1725,10 +1793,10 @@
 
     function generateCodeOutput() {
         let buf = '';
-        nodesList().forEach(n => { buf += exportClone(n).innerHTML.trim() + '\n\n'; });
+        nodesList().forEach(n => { buf += exportWrap(n) + '\n\n'; });
         const html = buf.trim() || '<!-- Add components to generate code -->';
         const labels = { html: 'HTML5 + Tailwind CSS v3', react: 'React JSX Component', vue: 'Vue 3 Single File Component', tokens: 'Design Tokens Specs' };
-        const codeFull = activeFramework === 'html' ? html : activeFramework === 'react' ? convertToReact(html) : activeFramework === 'vue' ? convertToVue(html) : extractDesignTokens(html);
+        const codeFull = activeFramework === 'html' ? htmlDoc(html) : activeFramework === 'react' ? convertToReact(html) : activeFramework === 'vue' ? convertToVue(html) : extractDesignTokens(html);
         $('outputFrameworkLabel').textContent = labels[activeFramework];
         fullCode = codeFull;                                   // copy / download use the real data
         const code = codeFull.replace(/(data:[a-z]+\/[a-z0-9.+-]+;base64,)[A-Za-z0-9+\/=]{40,}/g, '$1…(image data hidden in preview)');
@@ -1754,7 +1822,7 @@
         return true;
     }
     function startLiveCodeSync() {
-        new MutationObserver(records => { if (records.some(isRelevantMutation)) { scheduleCode(); scheduleLayers(); } })
+        new MutationObserver(records => { if (records.some(isRelevantMutation)) { scheduleCode(); scheduleLayers(); scheduleAutosave(); } })
             .observe(canvas, { subtree: true, childList: true, attributes: true, attributeOldValue: true, characterData: true });
     }
     function convertToReact(html) {
@@ -1993,7 +2061,7 @@
         const op = el ? Math.round((el.style.opacity === '' ? 1 : parseFloat(el.style.opacity)) * 100) : 100;
         $('propOpacity').value = op; $('imgOpacity').value = op;
         $('propOpacityV').textContent = $('imgOpacityV').textContent = op + '%';
-        if (el) { $('propBorderW').value = parseFloat(el.style.borderWidth) || 0; $('propBorderC').value = toHex(el.style.borderColor) || '#94a3b8'; }
+        if (el) { $('propBorderW').value = parseFloat(el.style.borderWidth) || 0; $('propBorderC').value = el.dataset.uxBc || toHex(el.style.borderColor) || '#94a3b8'; }
         const img = !!el && el.tagName === 'IMG';
         $('imgCtl').classList.toggle('opacity-50', !img); $('imgCtl').classList.toggle('pointer-events-none', !img);
         const m = img && (el.style.clipPath || '').match(/inset\(([\d.]+)%\s+([\d.]+)%\s+([\d.]+)%\s+([\d.]+)%\)/);
@@ -2001,10 +2069,10 @@
         renderLayers();
     }
 
-    /* ---------- GRID ---------- */
+    /* ---------- GRID (per selected element, part of the exported code) ---------- */
     const GRID = { type: 'none', size: 24, cols: 12, gutter: 24, margin: 24, color: '#6366f1', opacity: 30, front: false, snap: false };
     const GRID_TYPES = [['none', 'No grid'], ['dots', 'Dot grid'], ['squares', 'Square grid'], ['rows', 'Baseline rows'], ['cols12', '12-col Bootstrap', 12, 24, 24], ['cols16', '16-col 960', 16, 20, 40], ['cols8', '8-col Tablet', 8, 16, 24], ['cols4', '4-col Mobile', 4, 16, 16], ['colsrows', '12-col + baseline', 12, 24, 24], ['sidebar', 'Sidebar layout'], ['holy', 'Header·Side·Footer'], ['split', 'Hero split'], ['thirds', 'Rule of thirds'], ['golden', 'Golden ratio'], ['center', 'Center & margins'], ['iso', 'Isometric']];
-    const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+    const rgba = (h, a) => { const n = parseInt(h.slice(1), 16), r3 = v => Math.round(v * 1000) / 1000; return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${r3(a)})`; };
     function buildGrid(box, g, mini) {
         const c = rgba(g.color, g.opacity / 100), c2 = rgba(g.color, g.opacity / 220), S = g.size, t = g.type, st = box.style;
         box.innerHTML = ''; st.backgroundImage = ''; st.backgroundSize = '';
@@ -2028,6 +2096,34 @@
         else if (t === 'holy') { region('Header', 'left:2%;right:2%;top:2%;height:12%'); region('Nav', 'left:2%;top:16%;bottom:14%;width:18%'); region('Main', 'left:22%;right:22%;top:16%;bottom:14%'); region('Aside', 'right:2%;top:16%;bottom:14%;width:18%'); region('Footer', 'left:2%;right:2%;bottom:2%;height:10%'); }
         else if (t === 'split') { region('Text', 'left:2%;top:2%;bottom:2%;width:48%'); region('Visual', 'right:2%;top:2%;bottom:2%;width:48%'); }
     }
+
+    /* The grid lives INSIDE the selected element as an absolutely-positioned, click-through <div data-grid="…">.
+       Because it is real DOM it is saved, undone/redone, duplicated and exported (HTML / React / Vue) with the element. */
+    const gridOf = host => host ? [...host.children].find(c => c.hasAttribute && c.hasAttribute('data-grid')) : null;
+    function gridHost(el) {
+        if (!el || !el.isConnected || !canvas.contains(el)) return null;
+        let h = el;
+        while (h && h !== canvas && VOID.includes(h.tagName)) h = h.parentElement;      // <img>, <input>, <i> cannot hold children
+        return (h && h !== canvas) ? h : null;
+    }
+    function gridPrepHost(h) {
+        if (getComputedStyle(h).position === 'static') { h.style.position = 'relative'; h.dataset.uxGridPos = '1'; }
+        if (!h.style.isolation) { h.style.isolation = 'isolate'; h.dataset.uxGridIso = '1'; }
+    }
+    function gridRestoreHost(h) {
+        if (h.dataset.uxGridPos) { h.style.position = ''; delete h.dataset.uxGridPos; }
+        if (h.dataset.uxGridIso) { h.style.isolation = ''; delete h.dataset.uxGridIso; }
+        cleanStyleAttr(h);
+    }
+    function gridApply(h, cfg) {
+        let o = gridOf(h);
+        if (cfg.type === 'none') { if (o) { o.remove(); gridRestoreHost(h); } return; }
+        if (!o) { o = document.createElement('div'); o.setAttribute('aria-hidden', 'true'); h.appendChild(o); gridPrepHost(h); }
+        o.style.cssText = `position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:${cfg.front ? 50 : -1}`;
+        buildGrid(o, cfg, true);
+        o.setAttribute('data-grid', cfg.type);
+        o.dataset.uxGrid = JSON.stringify({ type: cfg.type, size: cfg.size, cols: cfg.cols, gutter: cfg.gutter, margin: cfg.margin, color: cfg.color, opacity: cfg.opacity, front: cfg.front });
+    }
     function buildGridPanel() {
         const box = $('gridTypes');
         GRID_TYPES.forEach(([id, name, cols, gut, mar]) => {
@@ -2037,9 +2133,13 @@
             if (id === 'none') pv.innerHTML = '<i class="fa-solid fa-ban" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#475569"></i>';
             b.appendChild(pv); b.insertAdjacentHTML('beforeend', `<span>${name}</span>`);
             b.onclick = () => {
+                const h = gridHost(selectedTargetElement);
+                if (!h) { showToast('Select an element on the canvas first — the grid is added to that area only', true); return; }
                 GRID.type = id;
                 if (cols) { GRID.cols = cols; GRID.gutter = gut; GRID.margin = mar; $('gCols').value = cols; $('gGutter').value = gut; $('gMargin').value = mar; }
-                renderGrid(); showToast(id === 'none' ? 'Grid hidden' : name + ' grid on');
+                gridApply(h, GRID); syncGridPanel();
+                afterChange(id === 'none' ? 'Remove grid' : 'Grid: ' + name);
+                showToast(id === 'none' ? 'Grid removed' : name + ' added to the selected area');
             };
             box.appendChild(b);
         });
@@ -2048,15 +2148,27 @@
         Object.assign(GRID, { size: +$('gSize').value, cols: clamp(+$('gCols').value || 1, 1, 24), gutter: +$('gGutter').value || 0, margin: +$('gMargin').value || 0,
             color: $('gColor').value, opacity: +$('gOpacity').value, front: $('gFront').value === '1', snap: $('gSnap').checked });
         if (GRID.snap && !snapOn) toggleSnap();
-        renderGrid();
+        const h = gridHost(selectedTargetElement);
+        if (h && gridOf(h)) { gridApply(h, GRID); afterChange('Grid settings', true); }
+        syncGridPanel();
     }
-    function renderGrid() {
-        const o = $('gridOverlay'); if (!o) return;
+    /* reflect the selected element's grid in the panel (target label, highlighted type, slider values) */
+    function syncGridPanel() {
+        if (!$('gridTarget')) return;
+        const h = gridHost(selectedTargetElement), o = gridOf(h);
+        if (o) {
+            try { const c = JSON.parse(o.dataset.uxGrid || '{}'); Object.assign(GRID, c, { snap: GRID.snap }); } catch (e) {}
+            $('gSize').value = GRID.size; $('gCols').value = GRID.cols; $('gGutter').value = GRID.gutter; $('gMargin').value = GRID.margin;
+            $('gColor').value = GRID.color; $('gOpacity').value = GRID.opacity; $('gFront').value = GRID.front ? '1' : '0';
+        } else GRID.type = 'none';
         $('gSizeV').textContent = GRID.size + 'px';
-        o.style.display = GRID.type === 'none' ? 'none' : 'block'; o.style.zIndex = GRID.front ? 9000 : 0;
-        buildGrid(o, GRID);
-        document.querySelectorAll('#gridTypes [data-g]').forEach(b => { b.style.borderColor = b.dataset.g === GRID.type ? '#6366f1' : ''; });
+        const tag = h ? h.tagName.toLowerCase() + (h.classList.contains('canvas-node') ? ' (block)' : '') : '';
+        $('gridTarget').innerHTML = h
+            ? `<i class="fa-solid fa-crosshairs text-indigo-400"></i><span>Grid area: <b class="text-slate-200 font-mono-code">&lt;${tag}&gt;</b>${o ? ' · <span class="text-emerald-400">grid on</span>' : ' · no grid yet'}</span>`
+            : `<i class="fa-solid fa-hand-pointer text-amber-400"></i><span>Select an element on the canvas, then pick a grid. It is applied to that area only.</span>`;
+        document.querySelectorAll('#gridTypes [data-g]').forEach(b => { b.style.borderColor = b.dataset.g === GRID.type ? '#6366f1' : ''; b.style.opacity = h ? '' : '.55'; });
     }
+    const renderGrid = syncGridPanel;
     const snapStep = () => (GRID.snap && GRID.type !== 'none') ? GRID.size : 8;
 
     /* ---------- LAYERS ---------- */
@@ -2135,6 +2247,298 @@
         }
     });
 
+
+    /* =====================================================================
+       ADD-ON PACK: text insert, border fix, shadows, code-gen, pages, auth, projects, ZIP
+       ===================================================================== */
+    const LS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch (e) { return d; } };
+    const LSset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+
+    /* ---------- TEXT INSERTION ---------- */
+    function addText(pt) {
+        let el = null;
+        withBatch('Add text', () => {
+            const wrap = addComponentToCanvas('<div style="position:absolute;left:0;top:0;font-size:20px;white-space:nowrap;min-width:60px">New text</div>', { select: true, noScroll: true, wrapperClass: FLOAT_WRAP });
+            el = wrap.firstElementChild;
+            const wr = wrapperEl.getBoundingClientRect(), off = (floatCount++ % 6) * 18;
+            moveCenterTo(el, pt ? pt.x : wr.left + wr.width / 2 + off, pt ? pt.y : wr.top + wr.height / 2 + off);
+            bringToFront(el); selectCanvasElement(el, wrap);
+        });
+        if (el) startInlineEdit(el);
+    }
+    canvas.addEventListener('dblclick', e => { if (e.target === canvas) addText({ x: e.clientX, y: e.clientY }); });
+
+    /* ---------- BORDER COLOUR (applies + persists, even when width is 0) ---------- */
+    function setBorder(fromColor) {
+        const el = selectedTargetElement; if (!el) return;
+        let w = parseFloat($('propBorderW').value) || 0;
+        const c = $('propBorderC').value;
+        if (fromColor === true && w <= 0) { w = 2; $('propBorderW').value = 2; }
+        el.dataset.uxBc = c;
+        el.style.border = w > 0 ? `${w}px solid ${c}` : '';
+        cleanStyleAttr(el); afterChange('Border', true);
+    }
+
+    /* ---------- SHADOWS (box + text) ---------- */
+    const SH_IDS = ['shAng', 'shDist', 'shB', 'shS', 'shO', 'shC', 'tsD', 'tsB', 'tsC'];
+    function setShadow() {
+        const el = selectedTargetElement; if (!el) return;
+        const v = id => parseFloat($(id).value) || 0, a = v('shAng') * Math.PI / 180;
+        const bx = Math.round(Math.cos(a) * v('shDist')), by = Math.round(Math.sin(a) * v('shDist'));
+        el.style.boxShadow = (bx || by || v('shB') || v('shS')) ? `${bx}px ${by}px ${v('shB')}px ${v('shS')}px ${rgba($('shC').value, v('shO') / 100)}` : '';
+        const tx = Math.round(Math.cos(a) * v('tsD')), ty = Math.round(Math.sin(a) * v('tsD'));
+        el.style.textShadow = (tx || ty || v('tsB')) ? `${tx}px ${ty}px ${v('tsB')}px ${$('tsC').value}` : '';
+        const o = {}; SH_IDS.forEach(i => o[i] = $(i).value); el.dataset.uxSh = JSON.stringify(o);
+        cleanStyleAttr(el); afterChange('Shadow', true);
+    }
+    function syncShadow() {
+        const el = selectedTargetElement; let o = {};
+        if (el && el.dataset.uxSh) { try { o = JSON.parse(el.dataset.uxSh); } catch (e) {} }
+        const d = { shAng: 90, shDist: 0, shB: 0, shS: 0, shO: 40, shC: '#000000', tsD: 0, tsB: 0, tsC: '#000000' };
+        SH_IDS.forEach(i => { $(i).value = o[i] !== undefined ? o[i] : d[i]; });
+    }
+    const _syncExtra = syncExtra;
+    syncExtra = function () { _syncExtra(); syncShadow(); syncGridPanel(); };
+
+    /* ---------- CODE GENERATION (HTML doc / React / Vue) ---------- */
+    function exportWrap(n) {      // keeps the wrapper div so floating items keep the exact canvas position
+        const c = n.cloneNode(true);
+        [c, ...c.querySelectorAll('*')].forEach(el => {
+            stripHelpers(el);
+            [...el.attributes].forEach(a => { if (a.name.startsWith('data-ux-')) el.removeAttribute(a.name); });
+            if (el.getAttribute('class') === '') el.removeAttribute('class');
+            if (el.getAttribute('style') === '') el.removeAttribute('style');
+        });
+        c.classList.remove('canvas-node');
+        return c.outerHTML;
+    }
+    function bodyOf(serialized) {
+        const d = document.createElement('div'); d.innerHTML = serialized || '';
+        return [...d.children].map(exportWrap).join('\n\n');
+    }
+    const wrapClass = (th, vp) => 'relative flex flex-col gap-4 p-6 min-h-[550px] w-full mx-auto ' +
+        (vp === 'mobile' ? 'max-w-[375px] ' : vp === 'tablet' ? 'max-w-3xl ' : '') + (th === 'light' ? 'bg-white text-slate-900' : 'bg-slate-900 text-slate-100');
+    const TW_CFG = "tailwind.config = { theme: { extend: { colors: { slate: { 850: '#0f172a', 925: '#090d16', 950: '#030712' } }, boxShadow: { 'glow-indigo': '0 0 20px -3px rgba(99,102,241,.35)', 'glow-cyan': '0 0 20px -3px rgba(6,182,212,.35)' } } } }";
+    const BASE_CSS = "body{margin:0;font-family:'Plus Jakarta Sans',sans-serif}\n.font-mono-code{font-family:'JetBrains Mono',monospace}";
+    function htmlDoc(body, o = {}) {
+        const th = o.theme || canvasTheme, vp = o.vp || viewport;
+        const head = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>${(o.title || 'UICraft design').replace(/[<>&]/g, '')}</title>\n<script src="https://cdn.tailwindcss.com"><\/script>\n` +
+            (o.ext ? `<script src="js/tw-config.js"><\/script>\n` : `<script>${TW_CFG}<\/script>\n`) +
+            `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\n<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">\n` +
+            (o.ext ? `<link rel="stylesheet" href="css/styles.css">\n` : `<style>\n${BASE_CSS}\n</style>\n`) + `</head>\n<body class="${th === 'light' ? 'bg-slate-100' : 'bg-slate-950'}">\n`;
+        const ind = (body || '<!-- Add components to generate code -->').split('\n').map(l => '    ' + l).join('\n');
+        return `${head}  <div class="${wrapClass(th, vp)}">\n${ind}\n  </div>\n${o.ext ? '<script src="js/main.js"><\/script>\n' : ''}</body>\n</html>`;
+    }
+    function toJsx(html) {
+        const t = document.createElement('template'); t.innerHTML = html;
+        const VOIDS = ['input', 'img', 'br', 'hr'];
+        const esc = s => s.replace(/[{}<>]/g, c => `{'${c}'}`);
+        const css = s => s.split(';').map(x => x.trim()).filter(Boolean).map(d => {
+            const i = d.indexOf(':'); let k = d.slice(0, i).trim(); const v = d.slice(i + 1).trim();
+            k = k.startsWith('--') ? `'${k}'` : k.replace(/^-ms-/, 'ms-').replace(/^-/, '').replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+            if (/^webkit/.test(k)) k = 'W' + k.slice(1);
+            return `${k}: ${JSON.stringify(v)}`;
+        }).join(', ');
+        const AN = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', colspan: 'colSpan', rowspan: 'rowSpan', value: 'defaultValue', checked: 'defaultChecked', autofocus: 'autoFocus', autocomplete: 'autoComplete' };
+        const walk = (n, ind) => {
+            if (n.nodeType === 3) {
+                const s = n.nodeValue; if (!s.trim()) return '';
+                return ind + (/^\s/.test(s) ? "{' '}" : '') + esc(s.trim().replace(/\s+/g, ' ')) + (/\s$/.test(s) ? "{' '}" : '');
+            }
+            if (n.nodeType !== 1) return '';
+            const tag = n.tagName.toLowerCase();
+            const attrs = [...n.attributes].map(a => {
+                if (a.name === 'style') return `style={{ ${css(a.value)} }}`;
+                const nm = AN[a.name] || (/^(data|aria)-/.test(a.name) ? a.name : a.name.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
+                return a.value === '' && /^(disabled|checked|readonly|required|hidden)$/.test(a.name) ? nm : `${nm}=${/["\n{}]/.test(a.value) ? `{${JSON.stringify(a.value)}}` : `"${a.value}"`}`;
+            }).join(' ');
+            const open = `${ind}<${tag}${attrs ? ' ' + attrs : ''}`;
+            const kids = [...n.childNodes].map(c => walk(c, ind + '  ')).filter(Boolean);
+            if (VOIDS.includes(tag) || !kids.length) return open + ' />';
+            return `${open}>\n${kids.join('\n')}\n${ind}</${tag}>`;
+        };
+        return [...t.content.childNodes].map(c => walk(c, '      ')).filter(Boolean).join('\n');
+    }
+    function convertToReact(html) {
+        return `// Needs Tailwind CSS v3 (add the colours/shadows from the config comment below to tailwind.config.js)\n// slate 850/925/950 + boxShadow glow-indigo / glow-cyan, plus Font Awesome 6 and the Google fonts.\nimport React from 'react';\n\nexport default function Page() {\n  return (\n    <div className="${wrapClass(canvasTheme, viewport)}">\n${toJsx(html)}\n    </div>\n  );\n}`;
+    }
+    function convertToVue(html) {
+        const body = html.replace(/\{\{/g, "{{ '{{' }}").split('\n').map(l => '    ' + l).join('\n');
+        return `<template>\n  <div class="${wrapClass(canvasTheme, viewport)}">\n${body}\n  </div>\n</template>\n\n<script setup>\n// Vue 3 Composition API. Requires Tailwind CSS v3 + Font Awesome 6 (see index.html for the config).\n<\/script>`;
+    }
+
+    /* ---------- AUTH ---------- */
+    let USER = null, AUTH_MODE = 'in';
+    async function sha(s) {
+        try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+        catch (e) { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return 'f' + h; }
+    }
+    function showAuth() { $('authScreen').classList.remove('hidden'); authMode(AUTH_MODE); }
+    function authMode(m) {
+        AUTH_MODE = m; const up = m === 'up';
+        $('aTitle').textContent = up ? 'Create your account' : 'Welcome back';
+        $('aPass2Wrap').classList.toggle('hidden', !up);
+        $('aSubmit').textContent = up ? 'Sign up' : 'Sign in';
+        $('aSwitch').innerHTML = up ? 'Already have an account? <b class="text-indigo-400">Sign in</b>' : 'New here? <b class="text-indigo-400">Create an account</b>';
+        $('aErr').textContent = '';
+    }
+    async function authSubmit() {
+        const email = $('aEmail').value.trim().toLowerCase(), pw = $('aPass').value, err = m => { $('aErr').textContent = m; };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('Enter a valid email address.');
+        if (pw.length < 8) return err('Password must be at least 8 characters.');
+        const users = LS('uic_users', {});
+        if (AUTH_MODE === 'up') {
+            if ($('aPass2').value !== pw) return err('Passwords do not match.');
+            if (users[email]) return err('An account with this email already exists. Sign in instead.');
+            users[email] = { hash: await sha(email + ':' + pw), provider: 'password', created: Date.now() };
+            if (!LSset('uic_users', users)) return err('Could not save account (browser storage unavailable).');
+        } else {
+            const u = users[email];
+            if (!u) return err('No account found for this email. Create one first.');
+            if (u.provider !== 'password') return err('This account uses ' + u.provider + ' sign-in. Use that button.');
+            if (u.hash !== await sha(email + ':' + pw)) return err('Incorrect password.');
+        }
+        LSset('uic_session', email); enterApp(email);
+    }
+    function oauth(provider) {      // demo provider sign-in: real Google/GitHub OAuth needs client keys + a server
+        const email = (prompt(`Demo ${provider} sign-in.\nEnter the ${provider} account email:`) || '').trim().toLowerCase();
+        if (!email) return;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('aErr').textContent = 'Enter a valid email address.'; return; }
+        const users = LS('uic_users', {});
+        if (users[email] && users[email].provider === 'password') { $('aErr').textContent = 'This email is registered with a password. Sign in with it.'; return; }
+        users[email] = users[email] || { provider, created: Date.now() }; LSset('uic_users', users);
+        LSset('uic_session', email); enterApp(email);
+    }
+    function logout() { saveProject(true); localStorage.removeItem('uic_session'); USER = null; PROJECT = null; $('histDrawer').classList.add('hidden'); $('aPass').value = ''; showAuth(); }
+    function initAuth() { const s = LS('uic_session', null); if (s && LS('uic_users', {})[s]) enterApp(s); else showAuth(); }
+    function enterApp(email) {
+        USER = email; $('authScreen').classList.add('hidden'); $('userChip').textContent = email;
+        const list = projects().sort((a, b) => b.updated - a.updated);
+        if (list.length) openProject(list[0]); else newProject(true);
+    }
+
+    /* ---------- PROJECTS + PAGES (saved per user) ---------- */
+    let PROJECT = null, PAGES = [], CUR = null, saveTimer = null;
+    const projects = () => LS('uic_proj_' + USER, []);
+    function savePageState() {
+        const p = PAGES.find(x => x.id === CUR); if (!p) return;
+        p.html = serialize(); p.theme = canvasTheme; p.viewport = viewport; p.hist = { stack: H.stack, i: H.i };
+    }
+    function scheduleAutosave() { if (!USER || !PROJECT) return; clearTimeout(saveTimer); $('saveState').textContent = 'Saving…'; saveTimer = setTimeout(() => saveProject(true), 800); }
+    function saveProject(quiet) {
+        if (!USER || !PROJECT) return; clearTimeout(saveTimer); savePageState();
+        PROJECT.pages = PAGES.map(({ id, name, html, theme, viewport }) => ({ id, name, html, theme, viewport }));
+        PROJECT.updated = Date.now();
+        const list = projects(), i = list.findIndex(p => p.id === PROJECT.id);
+        if (i >= 0) list[i] = PROJECT; else list.push(PROJECT);
+        const ok = LSset('uic_proj_' + USER, list);
+        $('saveState').textContent = ok ? 'Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not saved';
+        if (!ok) showToast('Storage full — remove large images or delete old projects', true); else if (!quiet) showToast('Project saved');
+        renderHistory();
+    }
+    function loadPage(p) {
+        if (p.hist) { H.stack = p.hist.stack; H.i = p.hist.i; applyState(H.stack[H.i]); }
+        else { applyState({ label: 'Initial state', html: p.html || '', theme: p.theme || 'dark', viewport: p.viewport || 'desktop', sel: null }); resetHistory(); }
+        renderPageTabs();
+    }
+    function openProject(p) {
+        endInlineEdit(); if (PROJECT && PROJECT.id !== p.id) saveProject(true);
+        PROJECT = JSON.parse(JSON.stringify(p)); PAGES = PROJECT.pages; CUR = PAGES[0].id;
+        $('projName').textContent = PROJECT.name; loadPage(PAGES[0]); renderHistory();
+        $('saveState').textContent = 'Saved';
+    }
+    function newProject(sample) {
+        endInlineEdit(); if (PROJECT) saveProject(true);
+        const t = Date.now();
+        PROJECT = { id: 'p' + t, name: 'Untitled website ' + (projects().length + 1), updated: t, pages: [{ id: 'pg' + t, name: 'Page 1', html: '', theme: 'dark', viewport: 'desktop' }] };
+        PAGES = PROJECT.pages; CUR = PAGES[0].id; $('projName').textContent = PROJECT.name;
+        loadPage(PAGES[0]); if (sample) { loadPreset('saas'); resetHistory(); }
+        saveProject(true); if (!sample) showToast('New website created');
+    }
+    function renameProject() { if (!PROJECT) return; const n = (prompt('Project name', PROJECT.name) || '').trim(); if (n) { PROJECT.name = n; $('projName').textContent = n; saveProject(true); } }
+    function toggleHistory() { $('histDrawer').classList.toggle('hidden'); renderHistory(); }
+    function renderHistory() {
+        const box = $('histList'); if (!box || !USER) return; box.innerHTML = '';
+        const list = projects().sort((a, b) => b.updated - a.updated);
+        if (!list.length) box.innerHTML = '<p class="text-[11px] text-slate-500 p-2">No saved websites yet.</p>';
+        list.forEach(p => {
+            const row = document.createElement('div');
+            row.className = 'group flex items-center gap-1 p-2 rounded-lg cursor-pointer border text-xs ' + (PROJECT && p.id === PROJECT.id ? 'bg-indigo-600/20 border-indigo-500/40 text-indigo-200' : 'border-transparent text-slate-300 hover:bg-slate-800');
+            row.innerHTML = '<div class="flex-1 min-w-0"><div class="truncate font-medium"></div><div class="text-[10px] text-slate-500"></div></div><button class="fb" title="Delete"><i class="fa-solid fa-trash"></i></button>';
+            row.querySelector('.truncate').textContent = p.name;
+            row.querySelector('.text-slate-500').textContent = new Date(p.updated).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) + ' · ' + p.pages.length + ' page' + (p.pages.length > 1 ? 's' : '');
+            row.onclick = () => { if (!PROJECT || p.id !== PROJECT.id) openProject(projects().find(x => x.id === p.id)); $('histDrawer').classList.add('hidden'); };
+            row.querySelector('button').onclick = ev => {
+                ev.stopPropagation(); if (!confirm('Delete "' + p.name + '"?')) return;
+                const rest = projects().filter(x => x.id !== p.id); LSset('uic_proj_' + USER, rest);
+                if (PROJECT && PROJECT.id === p.id) { PROJECT = null; rest.length ? openProject(rest.sort((a, b) => b.updated - a.updated)[0]) : newProject(false); }
+                renderHistory();
+            };
+            box.appendChild(row);
+        });
+    }
+    function renderPageTabs() {
+        const box = $('pageTabs'); if (!box) return; box.innerHTML = '';
+        PAGES.forEach(p => {
+            const on = p.id === CUR, b = document.createElement('div');
+            b.className = 'flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-lg border text-[11px] cursor-pointer shrink-0 ' + (on ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-200' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white');
+            b.innerHTML = '<span class="max-w-[110px] truncate"></span>';
+            b.firstChild.textContent = p.name; b.title = 'Click = open · double-click = rename';
+            b.onclick = () => switchPage(p.id); b.ondblclick = () => renamePage(p.id);
+            if (on) {
+                [['fa-pen', 'Rename page', () => renamePage(p.id)], ['fa-copy', 'Duplicate page', dupPage], ['fa-trash', 'Delete page', () => delPage(p.id)]].forEach(([ic, tt, fn]) => {
+                    const x = document.createElement('button'); x.className = 'fb'; x.style.cssText = 'min-width:20px;height:20px;padding:0 3px;font-size:9px'; x.title = tt;
+                    x.innerHTML = `<i class="fa-solid ${ic}"></i>`; x.onclick = ev => { ev.stopPropagation(); fn(); }; b.appendChild(x);
+                });
+            }
+            box.appendChild(b);
+        });
+    }
+    function switchPage(id) {
+        if (id === CUR) return; endInlineEdit(); flushCommit(); savePageState();
+        CUR = id; loadPage(PAGES.find(p => p.id === id)); scheduleAutosave();
+    }
+    function addPage() { savePageState(); const p = { id: 'pg' + Date.now(), name: 'Page ' + (PAGES.length + 1), html: '', theme: canvasTheme, viewport }; PAGES.push(p); switchPage(p.id); showToast('Page added'); }
+    function renamePage(id) { const p = PAGES.find(x => x.id === id); const n = (prompt('Page name', p.name) || '').trim(); if (n) { p.name = n; renderPageTabs(); scheduleAutosave(); } }
+    function dupPage() {
+        endInlineEdit(); flushCommit(); savePageState();
+        const s = PAGES.find(p => p.id === CUR), c = { id: 'pg' + Date.now(), name: s.name + ' copy', html: s.html, theme: s.theme, viewport: s.viewport };
+        PAGES.splice(PAGES.indexOf(s) + 1, 0, c); switchPage(c.id); showToast('Page duplicated');
+    }
+    function delPage(id) {
+        if (PAGES.length < 2) return showToast('A project needs at least one page', true);
+        const p = PAGES.find(x => x.id === id); if (!confirm('Delete page "' + p.name + '"?')) return;
+        const i = PAGES.indexOf(p); PAGES.splice(i, 1);
+        if (id === CUR) { CUR = PAGES[Math.max(0, i - 1)].id; loadPage(PAGES.find(x => x.id === CUR)); } else renderPageTabs();
+        scheduleAutosave();
+    }
+
+    /* ---------- DOWNLOAD PROJECT AS ZIP ---------- */
+    async function downloadZip() {
+        if (!window.JSZip) return showToast('ZIP library did not load — check your internet connection', true);
+        endInlineEdit(); flushCommit(); savePageState();
+        const z = new JSZip(), assets = z.folder('assets'); let n = 0; const used = {};
+        PAGES.forEach((p, i) => {
+            let body = bodyOf(p.html).replace(/src="data:image\/([a-z0-9.+-]+);base64,([^"]+)"/gi, (m, t, b) => {
+                const name = `img${++n}.${t.replace('jpeg', 'jpg').replace('svg+xml', 'svg')}`; assets.file(name, b, { base64: true }); return `src="assets/${name}"`;
+            });
+            let f = i === 0 ? 'index' : (p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page-' + (i + 1));
+            while (used[f]) f += '-' + i; used[f] = 1;
+            z.file(f + '.html', htmlDoc(body, { ext: true, title: p.name, theme: p.theme, vp: p.viewport }));
+        });
+        z.file('css/styles.css', BASE_CSS + '\n');
+        z.file('js/tw-config.js', TW_CFG + '\n');
+        z.file('js/main.js', "document.querySelectorAll('a[href=\"#\"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));\n");
+        z.file('README.md', `# ${PROJECT ? PROJECT.name : 'UICraft project'}\n\nOpen index.html in a browser. Pages: ${PAGES.map(p => p.name).join(', ')}.\nTailwind, Font Awesome and Google Fonts load from CDNs (internet needed).\n`);
+        const a = document.createElement('a'); a.href = URL.createObjectURL(await z.generateAsync({ type: 'blob' }));
+        a.download = ((PROJECT && PROJECT.name) || 'uicraft-project').replace(/[^\w-]+/g, '-') + '.zip'; a.click();
+        showToast('Project ZIP downloaded');
+    }
+    window.addEventListener('beforeunload', () => { try { saveProject(true); } catch (e) {} });
+    document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveProject(false); } });
+    $('aPass').addEventListener('keydown', e => { if (e.key === 'Enter') authSubmit(); });
+    $('aPass2').addEventListener('keydown', e => { if (e.key === 'Enter') authSubmit(); });
+
     /* =====================================================================
        INIT
        ===================================================================== */
@@ -2142,7 +2546,6 @@
         renderComponentList(); filterIconGrid(); updateDomTree();
         applyTheme('dark'); applyViewport('desktop');
         buildShapePanel(); buildGridPanel(); buildFontSelect(); renderGrid();
-        loadPreset('saas');
         resetHistory();
         startLiveCodeSync();
         if (window.ResizeObserver) {
@@ -2150,6 +2553,7 @@
             new ResizeObserver(scheduleOverlay).observe(wrapperEl);
         }
         scheduleOverlay();
+        initAuth();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     </script>
