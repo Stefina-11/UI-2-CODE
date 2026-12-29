@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full dark">
 <head>
+    <script>try { document.documentElement.dataset.ui = localStorage.getItem('flickui_theme') === 'dark' ? 'dark' : 'light'; } catch (e) { document.documentElement.dataset.ui = 'light'; }</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UICraft Studio Pro - Visual UI Design to Code Generator</title>
+    <title>FlickUI - Visual UI Designer and Code Generator</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,67 +12,70 @@
             theme: {
                 extend: {
                     colors: {
-                        slate: { 850: '#0f172a', 925: '#090d16', 950: '#030712' },
-                        accent: { 500: '#6366f1', 600: '#4f46e5', cyan: '#06b6d4', emerald: '#10b981' }
+                        slate: { 50: 'rgb(var(--s50) / <alpha-value>)', 100: 'rgb(var(--s100) / <alpha-value>)', 200: 'rgb(var(--s200) / <alpha-value>)', 300: 'rgb(var(--s300) / <alpha-value>)', 400: 'rgb(var(--s400) / <alpha-value>)', 500: 'rgb(var(--s500) / <alpha-value>)', 600: 'rgb(var(--s600) / <alpha-value>)', 700: 'rgb(var(--s700) / <alpha-value>)', 800: 'rgb(var(--s800) / <alpha-value>)', 850: 'rgb(var(--s850) / <alpha-value>)', 900: 'rgb(var(--s900) / <alpha-value>)', 925: 'rgb(var(--s925) / <alpha-value>)', 950: 'rgb(var(--s950) / <alpha-value>)' },
+                        blue: { 50: 'rgb(var(--b50) / <alpha-value>)', 100: 'rgb(var(--b100) / <alpha-value>)', 200: 'rgb(var(--b200) / <alpha-value>)', 300: 'rgb(var(--b300) / <alpha-value>)', 400: 'rgb(var(--b400) / <alpha-value>)', 500: 'rgb(var(--b500) / <alpha-value>)', 600: 'rgb(var(--b600) / <alpha-value>)', 700: 'rgb(var(--b700) / <alpha-value>)', 800: 'rgb(var(--b800) / <alpha-value>)', 900: 'rgb(var(--b900) / <alpha-value>)', 950: 'rgb(var(--b950) / <alpha-value>)' }, teal: { 50: 'rgb(var(--b50) / <alpha-value>)', 100: 'rgb(var(--b100) / <alpha-value>)', 200: 'rgb(var(--b200) / <alpha-value>)', 300: 'rgb(var(--b300) / <alpha-value>)', 400: 'rgb(var(--b400) / <alpha-value>)', 500: 'rgb(var(--b500) / <alpha-value>)', 600: 'rgb(var(--b600) / <alpha-value>)', 700: 'rgb(var(--b700) / <alpha-value>)', 800: 'rgb(var(--b800) / <alpha-value>)', 900: 'rgb(var(--b900) / <alpha-value>)', 950: 'rgb(var(--b950) / <alpha-value>)' }, emerald: { 50: 'rgb(var(--b50) / <alpha-value>)', 100: 'rgb(var(--b100) / <alpha-value>)', 200: 'rgb(var(--b200) / <alpha-value>)', 300: 'rgb(var(--b300) / <alpha-value>)', 400: 'rgb(var(--b400) / <alpha-value>)', 500: 'rgb(var(--b500) / <alpha-value>)', 600: 'rgb(var(--b600) / <alpha-value>)', 700: 'rgb(var(--b700) / <alpha-value>)', 800: 'rgb(var(--b800) / <alpha-value>)', 900: 'rgb(var(--b900) / <alpha-value>)', 950: 'rgb(var(--b950) / <alpha-value>)' },
+                        accent: { 500: '#3b82f6', 600: '#2563eb', cyan: '#0d9488', emerald: '#3b82f6' }
                     },
                     boxShadow: {
-                        'glow-indigo': '0 0 20px -3px rgba(99, 102, 241, 0.35)',
-                        'glow-cyan': '0 0 20px -3px rgba(6, 182, 212, 0.35)'
+                        'glow-indigo': '0 0 20px -3px rgba(59,130,246, 0.35)',
+                        'glow-cyan': '0 0 20px -3px rgba(59,130,246, 0.35)'
                     }
                 }
             }
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@1&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
+        :root, #designCanvas { --b50:239 246 255; --b100:219 234 254; --b200:191 219 254; --b300:147 197 253; --b400:96 165 250; --b500:59 130 246; --b600:37 99 235; --b700:29 78 216; --b800:30 64 175; --b900:30 58 138; --b950:23 37 84; }
+        :root[data-ui=dark] { --b50:239 246 255; --b100:219 234 254; --b200:191 219 254; --b300:147 197 253; --b400:96 165 250; --b500:59 130 246; --b600:37 99 235; --b700:29 78 216; --b800:30 64 175; --b900:30 58 138; --b950:23 37 84; }
         #designCanvas { isolation: isolate; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .font-mono-code { font-family: 'JetBrains Mono', monospace; }
-        .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-panel { background: rgb(var(--s900) / 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
 
         /* ---------- Header: every control shares one height (36px), one gap (8px), no wrapping ---------- */
         .hb, .seg, .seg-btn, .hname, .hsave, .hchip { box-sizing: border-box; }
         .hb { height: 36px; min-width: 36px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0;
-              white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1; border-radius: 10px; border: 1px solid #1e293b; background: #0f172a; color: #cbd5e1;
+              white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1; border-radius: 10px; border: 1px solid rgb(var(--s800)); background: rgb(var(--s900)); color: rgb(var(--s300));
               transition: background-color .15s, color .15s, border-color .15s; }
-        .hb:hover { background: #1e293b; color: #fff; }
+        .hb:hover { background: rgb(var(--s800)); color: rgb(var(--s100)); }
         .hb i { font-size: 12px; width: 14px; text-align: center; line-height: 1; }
         .hb-sq { width: 36px; padding: 0; }
-        .hb-ok { background: rgba(16,185,129,.10); border-color: rgba(16,185,129,.25); color: #6ee7b7; }
-        .hb-ok:hover { background: rgba(16,185,129,.20); color: #a7f3d0; }
-        .hb-info { background: rgba(6,182,212,.10); border-color: rgba(6,182,212,.25); color: #67e8f9; }
-        .hb-info:hover { background: rgba(6,182,212,.20); color: #a5f3fc; }
+        .hb-ok { background: rgb(var(--b500) / .10); border-color: rgb(var(--b500) / .25); color: rgb(var(--b300)); }
+        .hb-ok:hover { background: rgb(var(--b500) / .20); color: rgb(var(--b200)); }
+        .hb-info { background: rgb(var(--b500) / .10); border-color: rgb(var(--b500) / .25); color: rgb(var(--b300)); }
+        .hb-info:hover { background: rgb(var(--b500) / .20); color: rgb(var(--b200)); }
         .hb-danger { background: rgba(244,63,94,.10); border-color: rgba(244,63,94,.25); color: #fb7185; }
         .hb-danger:hover { background: rgba(244,63,94,.20); color: #fda4af; }
-        .hb-primary { background: #4f46e5; border-color: #6366f1; color: #fff; box-shadow: 0 0 20px -3px rgba(99,102,241,.35); }
-        .hb-primary:hover { background: #6366f1; }
-        .seg { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 2px; flex-shrink: 0; border-radius: 12px; background: rgba(15,23,42,.9); border: 1px solid #1e293b; }
+        .hb-primary { background: rgb(var(--b600)); border-color: rgb(var(--b500)); color: #fff; box-shadow: 0 0 20px -3px rgb(var(--b500) / .35); }
+        .hb-primary:hover { background: rgb(var(--b500)); }
+        .seg { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 2px; flex-shrink: 0; border-radius: 12px; background: rgb(var(--s900) / .9); border: 1px solid rgb(var(--s800)); }
         .seg-btn { height: 30px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; font-size: 12px; font-weight: 500;
-                   line-height: 1; border-radius: 9px; color: #94a3b8; border: 1px solid transparent; transition: background-color .15s, color .15s; }
+                   line-height: 1; border-radius: 9px; color: rgb(var(--s400)); border: 1px solid transparent; transition: background-color .15s, color .15s; }
         .seg-btn i { font-size: 12px; width: 14px; text-align: center; line-height: 1; }
-        .seg-btn:hover { color: #fff; }
-        .seg-btn.active { background: #1e293b; color: #818cf8; border-color: rgba(51,65,85,.6); }
-        .seg-sep { width: 1px; height: 16px; background: #1e293b; margin: 0 2px; flex-shrink: 0; }
+        .seg-btn:hover { color: rgb(var(--s100)); }
+        .seg-btn.active { background: rgb(var(--s800)); color: rgb(var(--b400)); border-color: rgba(58,58,65,.6); }
+        .seg-sep { width: 1px; height: 16px; background: rgb(var(--s800)); margin: 0 2px; flex-shrink: 0; }
         .hname { height: 36px; min-width: 56px; max-width: 150px; padding: 0 8px; display: none; align-items: center; font-size: 12px; font-weight: 500; line-height: 1;
-                 color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 10px; flex: 0 1 auto; }
-        .hname:hover { color: #fff; background: #0f172a; }
-        .hsave { display: none; align-items: center; height: 36px; font: 500 10px 'JetBrains Mono', monospace; color: #64748b; white-space: nowrap; flex-shrink: 0; }
-        .hchip { display: none; align-items: center; height: 36px; font-size: 10px; color: #94a3b8; max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
+                 color: rgb(var(--s200)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 10px; flex: 0 1 auto; }
+        .hname:hover { color: rgb(var(--s100)); background: rgb(var(--s900)); }
+        .hsave { display: none; align-items: center; height: 36px; font: 500 10px 'JetBrains Mono', monospace; color: rgb(var(--s500)); white-space: nowrap; flex-shrink: 0; }
+        .hchip { display: none; align-items: center; height: 36px; font-size: 10px; color: rgb(var(--s400)); max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
         .l-xl, .l-2xl { display: none; }
         .h-md { display: none !important; }
         @media (min-width: 768px)  { .h-md { display: inline-flex !important; } .hname { display: inline-flex; } }
         @media (min-width: 1280px) { .l-xl { display: inline; } }
-        @media (min-width: 1536px) { .l-2xl { display: inline; } .l-2xl-block { display: block !important; } .hsave, .hchip { display: inline-flex; } }
+        @media (min-width: 1800px) { .l-2xl { display: inline; } .l-2xl-block { display: block !important; } .hsave, .hchip { display: inline-flex; } }
         .l-2xl-block { display: none; }
-        @media (min-width: 1536px) { .hb-sq:has(.l-2xl) { width: auto; padding: 0 12px; } }
+        @media (min-width: 1800px) { .hb-sq:has(.l-2xl) { width: auto; padding: 0 12px; } }
 
         /* Canvas interaction states (editor-only classes, never exported) */
-        .editable-selected { outline: 1.5px solid rgba(99,102,241,.6) !important; outline-offset: 1px; }
-        .editable-hover { outline: 1px dashed #06b6d4 !important; }
-        .inline-editing { outline: 2px solid #6366f1 !important; outline-offset: 2px; border-radius: 4px; user-select: text; -webkit-user-select: text; }
+        .editable-selected { outline: 1.5px solid rgb(var(--b500) / .6) !important; outline-offset: 1px; }
+        .editable-hover { outline: 1px dashed #0d9488 !important; }
+        .inline-editing { outline: 2px solid rgb(var(--b500)) !important; outline-offset: 2px; border-radius: 4px; user-select: text; -webkit-user-select: text; }
         #designCanvas { touch-action: none; transform-origin: top center; }
         #designCanvas .canvas-node, #designCanvas .canvas-node * { cursor: move; }
         #designCanvas .inline-editing, #designCanvas .inline-editing * { cursor: text !important; }
@@ -80,8 +84,8 @@
         body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 
         /* Selection frame + handles */
-        #selFrame { position: absolute; z-index: 30; pointer-events: none; border: 1.5px solid #6366f1; box-shadow: 0 0 0 1px rgba(3,7,18,.5); transform-origin: center center; display: none; }
-        #selFrame .hd { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #fff; border: 1.5px solid #6366f1; border-radius: 3px; pointer-events: auto; touch-action: none; }
+        #selFrame { position: absolute; z-index: 30; pointer-events: none; border: 1.5px solid rgb(var(--b500)); box-shadow: 0 0 0 1px rgba(10,10,11,.5); transform-origin: center center; display: none; }
+        #selFrame .hd { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #fff; border: 1.5px solid rgb(var(--b500)); border-radius: 3px; pointer-events: auto; touch-action: none; }
         #selFrame .hd[data-h=nw] { left: 0; top: 0; cursor: nwse-resize; }
         #selFrame .hd[data-h=n]  { left: 50%; top: 0; cursor: ns-resize; }
         #selFrame .hd[data-h=ne] { left: 100%; top: 0; cursor: nesw-resize; }
@@ -90,24 +94,24 @@
         #selFrame .hd[data-h=s]  { left: 50%; top: 100%; cursor: ns-resize; }
         #selFrame .hd[data-h=sw] { left: 0; top: 100%; cursor: nesw-resize; }
         #selFrame .hd[data-h=w]  { left: 0; top: 50%; cursor: ew-resize; }
-        #selFrame .rot-stem { position: absolute; left: 50%; top: -20px; width: 1.5px; height: 20px; margin-left: -.75px; background: #6366f1; }
-        #selFrame .rot { position: absolute; left: 50%; top: -30px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #6366f1; border: 2px solid #fff; pointer-events: auto; cursor: grab; touch-action: none; }
+        #selFrame .rot-stem { position: absolute; left: 50%; top: -20px; width: 1.5px; height: 20px; margin-left: -.75px; background: rgb(var(--b500)); }
+        #selFrame .rot { position: absolute; left: 50%; top: -30px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: rgb(var(--b500)); border: 2px solid #fff; pointer-events: auto; cursor: grab; touch-action: none; }
 
-        #selToolbar { position: absolute; z-index: 31; display: none; align-items: center; gap: 2px; padding: 3px; background: rgba(15,23,42,.97); border: 1px solid #334155; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.45); white-space: nowrap; touch-action: none; }
-        #selToolbar button { width: 26px; height: 26px; border-radius: 7px; color: #cbd5e1; font-size: 11px; display: flex; align-items: center; justify-content: center; }
-        #selToolbar button:hover { background: #1e293b; color: #fff; }
-        #selToolbar button.active { background: #4f46e5; color: #fff; }
+        #selToolbar { position: absolute; z-index: 31; display: none; align-items: center; gap: 2px; padding: 3px; background: rgb(var(--s900) / .97); border: 1px solid rgb(var(--s700)); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.45); white-space: nowrap; touch-action: none; }
+        #selToolbar button { width: 26px; height: 26px; border-radius: 7px; color: rgb(var(--s300)); font-size: 11px; display: flex; align-items: center; justify-content: center; }
+        #selToolbar button:hover { background: rgb(var(--s800)); color: rgb(var(--s100)); }
+        #selToolbar button.active { background: rgb(var(--b600)); color: #fff; }
         #selToolbar button.danger:hover { background: rgba(244,63,94,.2); color: #fb7185; }
-        #selToolbar .sep { width: 1px; height: 16px; background: #334155; margin: 0 3px; }
-        #selToolbar .info { font: 500 10px 'JetBrains Mono', monospace; color: #94a3b8; padding: 0 6px; }
+        #selToolbar .sep { width: 1px; height: 16px; background: rgb(var(--s700)); margin: 0 3px; }
+        #selToolbar .info { font: 500 10px 'JetBrains Mono', monospace; color: rgb(var(--s400)); padding: 0 6px; }
 
         /* Live code panel: per-line rendering + highlight of freshly changed lines */
         #codeOutput { display: block; min-width: max-content; }
         #codeOutput .cl { display: block; white-space: pre; min-height: 1.625em; border-left: 2px solid transparent; padding-left: 6px; margin-left: -8px; }
         #codeOutput .cl-flash { animation: codeLineFlash 2.4s ease-out; }
         @keyframes codeLineFlash {
-            0%   { background: rgba(99,102,241,.30); border-left-color: #818cf8; }
-            65%  { background: rgba(99,102,241,.12); border-left-color: #818cf8; }
+            0%   { background: rgb(var(--b500) / .30); border-left-color: rgb(var(--b400)); }
+            65%  { background: rgb(var(--b500) / .12); border-left-color: rgb(var(--b400)); }
             100% { background: transparent; border-left-color: transparent; }
         }
         /* the exact word(s) that changed inside a line */
@@ -124,12 +128,12 @@
             border-left: 2px solid #fb7185; margin: 0 1px; animation: codeDelFlash 3s ease-out forwards; }
         @keyframes codeDelFlash { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 
-        .fb { min-width: 26px; height: 26px; padding: 0 6px; border-radius: 7px; color: #cbd5e1; font-size: 11px; border: 1px solid #1e293b; background: #0f172a; flex-shrink: 0; }
-        .fb:hover { background: #1e293b; color: #fff; }
-        .fb.on { background: #4f46e5; color: #fff; border-color: #6366f1; }
-        .fsel { height: 26px; background: #0f172a; border: 1px solid #1e293b; border-radius: 7px; color: #e2e8f0; font-size: 11px; padding: 0 6px; }
-        .shp-btn { padding: 8px 4px; background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 9px; color: #94a3b8; }
-        .shp-btn:hover { border-color: #6366f1; color: #fff; }
+        .fb { min-width: 26px; height: 26px; padding: 0 6px; border-radius: 7px; color: rgb(var(--s300)); font-size: 11px; border: 1px solid rgb(var(--s800)); background: rgb(var(--s900)); flex-shrink: 0; }
+        .fb:hover { background: rgb(var(--s800)); color: rgb(var(--s100)); }
+        .fb.on { background: rgb(var(--b600)); color: #fff; border-color: rgb(var(--b500)); }
+        .fsel { height: 26px; background: rgb(var(--s900)); border: 1px solid rgb(var(--s800)); border-radius: 7px; color: rgb(var(--s200)); font-size: 11px; padding: 0 6px; }
+        .shp-btn { padding: 8px 4px; background: rgb(var(--s900)); border: 1px solid rgb(var(--s800)); border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 9px; color: rgb(var(--s400)); }
+        .shp-btn:hover { border-color: rgb(var(--b500)); color: rgb(var(--s100)); }
         .shp-btn .pv { height: 28px; display: flex; align-items: center; justify-content: center; }
         .shp-btn .pv > div { position: static !important; width: 34px !important; height: 26px !important; transform: none !important; font-size: 0 !important; }
         .shp-btn .pv > div[data-ux-shape=line] { height: 4px !important; }
@@ -138,28 +142,509 @@
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
-    </style>
+        ::-webkit-scrollbar-thumb { background: rgb(var(--s700)); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgb(var(--s600)); }
+
+    /* =====================================================================
+       FLICKUI LANDING PAGE + PAGE TRANSITIONS + CURSORS
+       ===================================================================== */
+    #app { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+    body:not(.in-editor) #app { visibility: hidden; }
+
+    #landing { --ink:#0b1220; --mut:#526077; --line:#dbe3ef; --blue:rgb(var(--b600)); --teal:#0d9488; --amber:#d97706; --green:#059669; --rose:#e11d48; --surf:#fff; --soft:#f8fafc; --tint:rgb(var(--b50)); --nav:rgba(255,255,255,.86);
+        position: fixed; inset: 0; z-index: 70; overflow-y: auto; overflow-x: hidden; background: #fbfcfe; color: var(--ink);
+        font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif; user-select: text; -webkit-user-select: text; }
+    body.in-editor #landing { display: none; }
+    #landing .disp { font-family: 'Syne', 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.03em; line-height: 1.05; }
+    #landing .serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+    #landing .hand { font-family: 'Caveat', 'Comic Sans MS', cursive; }
+    #landing .mono { font-family: 'JetBrains Mono', monospace; }
+    #landing .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    #landing section { position: relative; padding: 96px 0; overflow-x: clip; }
+    #landing .kicker { font: 600 12px 'JetBrains Mono', monospace; color: var(--blue); letter-spacing: .14em; text-transform: uppercase; }
+    #landing h2 { font-size: clamp(32px, 5vw, 54px); font-weight: 800; margin: 10px 0 14px; }
+    #landing .lead { color: var(--mut); max-width: 620px; font-size: 17px; line-height: 1.65; }
+
+    .lnav { position: sticky; top: 0; z-index: 20; background: var(--nav); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .lnav .wrap { height: 64px; display: flex; align-items: center; gap: 24px; }
+    .lnav .logo { font-weight: 800; font-size: 22px; }
+    .lnav a { color: var(--mut); font-size: 14px; font-weight: 500; position: relative; padding: 4px 0; cursor: pointer; }
+    .lnav a::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--blue); transform: scaleX(0); transform-origin: right; transition: transform .3s; }
+    .lnav a:hover { color: var(--ink); } .lnav a:hover::after { transform: scaleX(1); transform-origin: left; }
+    #lprog { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--blue), var(--teal)); }
+    @media (max-width: 860px) { .lnav a { display: none; } }
+
+    /* buttons: each style moves differently */
+    .lbtn { position: relative; overflow: hidden; isolation: isolate; border: 2px solid var(--ink); border-radius: 14px; padding: 13px 24px; font-weight: 700; font-size: 15px; background: var(--surf); color: var(--ink); transition: transform .2s, box-shadow .2s, color .25s; }
+    .lbtn::before { content: ''; position: absolute; inset: 0; z-index: -1; transition: transform .4s cubic-bezier(.7,0,.2,1); }
+    .lbtn.solid { background: var(--ink); color: var(--surf); }
+    .lbtn.solid::before { background: var(--blue); transform: translateY(101%); }
+    .lbtn.solid:hover::before { transform: none; }
+    .lbtn.solid:hover { box-shadow: 6px 6px 0 rgb(var(--b200)); transform: translate(-3px,-3px); }
+    .lbtn.ghost::before { background: #ccfbf1; transform: scaleX(0); transform-origin: left; }
+    .lbtn.ghost:hover::before { transform: none; }
+    .lbtn.ghost:hover { border-color: var(--teal); }
+    .lbtn:active { transform: scale(.95); }
+    .lbtn.small { padding: 8px 16px; font-size: 13px; border-radius: 11px; }
+
+    /* hero */
+    #landing #hero { padding: 72px 0 96px; overflow: hidden; }
+    #wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    /* fade the mesh behind the headline so the text stays easy to read */
+    #wave { -webkit-mask-image: radial-gradient(ellipse 55% 68% at 24% 48%, rgba(0,0,0,.18) 35%, #000 100%); mask-image: radial-gradient(ellipse 55% 68% at 24% 48%, rgba(0,0,0,.18) 35%, #000 100%); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+    #landing h1 { font-size: clamp(42px, 6.4vw, 78px); font-weight: 800; margin: 16px 0 20px; }
+    #landing h1 .ch { display: inline-block; opacity: 0; animation: chIn .7s cubic-bezier(.2,.9,.2,1.3) forwards; }
+    @keyframes chIn { from { opacity: 0; transform: translateY(.7em) rotate(14deg) scale(.6); } to { opacity: 1; transform: none; } }
+    #rot { display: inline-block; color: var(--blue); min-width: 4.5ch; border-bottom: 5px solid var(--teal); }
+    #rot.out { animation: rotOut .28s ease-in forwards; } #rot.in { animation: rotIn .45s cubic-bezier(.2,.9,.2,1.4); }
+    @keyframes rotOut { to { opacity: 0; transform: rotateX(90deg); } } @keyframes rotIn { from { opacity: 0; transform: rotateX(-90deg); } }
+    .note { font-size: 23px; color: var(--amber); transform: rotate(-3deg); display: inline-block; }
+
+    .stage3d { perspective: 1100px; }
+    .mock { position: relative; transform-style: preserve-3d; transform: rotateX(8deg) rotateY(-14deg); transition: transform .18s ease-out; background: var(--surf); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 18px 22px 0 -4px rgb(var(--b100)), 0 30px 60px -30px rgba(11,18,32,.35); }
+    .mock .bar { display: flex; gap: 6px; padding: 12px; border-bottom: 2px solid var(--ink); }
+    .mock .bar i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); }
+    .mock .body { display: grid; grid-template-columns: 56px 1fr 130px; min-height: 280px; transform-style: preserve-3d; }
+    .mock .rail { border-right: 1px solid var(--line); padding: 10px; display: grid; gap: 8px; align-content: start; }
+    .mock .rail span { height: 34px; border-radius: 9px; border: 2px solid var(--line); animation: pulseB 4s infinite; }
+    .mock .rail span:nth-child(2) { animation-delay: 1s; } .mock .rail span:nth-child(3) { animation-delay: 2s; } .mock .rail span:nth-child(4) { animation-delay: 3s; }
+    @keyframes pulseB { 0%, 20% { border-color: var(--blue); background: var(--tint); } 35%, 100% { border-color: var(--line); background: var(--surf); } }
+    .mock .cv { position: relative; background: var(--soft); transform-style: preserve-3d; }
+    .mock .blk { position: absolute; border-radius: 10px; border: 2px solid; background: var(--surf); }
+    .mock .b1 { left: 12%; top: 10%; width: 76%; height: 34px; border-color: var(--teal); transform: translateZ(28px); }
+    .mock .b2 { left: 12%; top: 32%; width: 52%; height: 70px; border-color: var(--blue); animation: dragDemo 6s ease-in-out infinite; }
+    .mock .b3 { right: 10%; bottom: 10%; width: 36%; height: 80px; border-color: var(--amber); transform: translateZ(50px); }
+    @keyframes dragDemo { 0%,100% { transform: translate3d(0,0,20px); } 45% { transform: translate3d(34px,52px,60px) rotate(-6deg); } 70% { transform: translate3d(10px,30px,40px) scale(1.08); } }
+    .mock .code { border-left: 1px solid var(--line); padding: 10px 8px; font: 500 9px/1.9 'JetBrains Mono', monospace; color: var(--mut); overflow: hidden; }
+    .mock .code div { white-space: nowrap; animation: typeIn 6s steps(24) infinite; } .mock .code div:nth-child(even) { animation-delay: .6s; color: var(--teal); }
+    @keyframes typeIn { 0% { clip-path: inset(0 100% 0 0); } 40%, 100% { clip-path: inset(0 0 0 0); } }
+    .floaty { position: absolute; background: var(--surf); border: 2px solid; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700; animation: floaty 5s ease-in-out infinite; }
+    @keyframes floaty { 50% { translate: 0 -12px; } }
+
+    /* marquee */
+    .marq { border-block: 2px solid var(--ink); overflow: hidden; background: var(--surf); }
+    .marq div { display: flex; gap: 40px; width: max-content; padding: 14px 0; animation: marq 28s linear infinite; font-weight: 700; }
+    .marq:hover div { animation-play-state: paused; }
+    @keyframes marq { to { transform: translateX(-50%); } }
+
+    /* scroll reveals: a different motion per kind */
+    #landing [data-rv] { opacity: 0; transition: opacity .7s, transform .8s cubic-bezier(.2,.8,.2,1), filter .7s, clip-path .9s cubic-bezier(.7,0,.2,1); }
+    #landing [data-rv=rise] { transform: translateY(50px); }
+    #landing [data-rv=left] { transform: translateX(-70px); }
+    #landing [data-rv=right] { transform: translateX(70px); }
+    #landing [data-rv=zoom] { transform: scale(.82); }
+    #landing [data-rv=flip] { transform: perspective(900px) rotateX(-35deg) translateY(30px); transform-origin: top; }
+    #landing [data-rv=tilt] { transform: rotate(-5deg) translateY(40px); }
+    #landing [data-rv=blur] { filter: blur(14px); }
+    #landing [data-rv=wipe] { clip-path: inset(0 100% 0 0); opacity: 1; }
+    #landing [data-rv].seen { opacity: 1; transform: none; filter: none; clip-path: inset(-20% -20% -20% -20%); }
+
+    /* cards with coloured borders */
+    .card { background: var(--surf); border: 2px solid var(--line); border-top: 5px solid var(--c, var(--blue)); border-radius: 18px; padding: 22px; }
+
+    /* workflow */
+    .flow { display: grid; grid-template-columns: .9fr 1.1fr; gap: 32px; margin-top: 40px; }
+    @media (max-width: 900px) { .flow { grid-template-columns: 1fr; } }
+    .step { display: flex; gap: 14px; width: 100%; text-align: left; border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--surf); margin-bottom: 10px; transition: border-color .3s, transform .3s, background .3s; }
+    .step b.n { flex: none; width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--c); color: var(--c); display: grid; place-items: center; transition: transform .5s, background .3s, color .3s; }
+    .step h4 { font-weight: 700; } .step p { color: var(--mut); font-size: 13px; line-height: 1.55; }
+    .step:hover { transform: translateX(6px); border-color: var(--c); }
+    .step.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--surf)); }
+    .step.on b.n { background: var(--c); color: #fff; transform: rotate(360deg); }
+    .screen { position: relative; min-height: 430px; border: 2px solid var(--ink); border-radius: 22px; background: var(--surf) radial-gradient(#cbd5e1 1px, transparent 1.4px) 0 0/22px 22px; overflow: hidden; }
+    .scene { position: absolute; inset: 0; padding: 28px; display: none; flex-direction: column; justify-content: center; gap: 14px; }
+    .scene.on { display: flex; }
+    .scene:nth-child(1).on { animation: sc1 .6s ease both; } .scene:nth-child(2).on { animation: sc2 .6s ease both; } .scene:nth-child(3).on { animation: sc3 .6s ease both; }
+    .scene:nth-child(4).on { animation: sc4 .6s ease both; } .scene:nth-child(5).on { animation: sc5 .7s ease both; }
+    @keyframes sc1 { from { opacity: 0; transform: translateX(80px); } }
+    @keyframes sc2 { from { clip-path: circle(0 at 0 50%); } to { clip-path: circle(150% at 0 50%); } }
+    @keyframes sc3 { from { opacity: 0; transform: scale(1.25) rotate(4deg); filter: blur(8px); } }
+    @keyframes sc4 { from { opacity: 0; transform: perspective(800px) rotateY(-70deg); } }
+    @keyframes sc5 { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    .chip { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--c, var(--blue)); background: var(--surf); border-radius: 12px; padding: 9px 14px; font-weight: 600; font-size: 13px; width: max-content; max-width: 100%; }
+    .pre { background: var(--surf); border: 2px solid var(--line); border-left: 5px solid var(--teal); border-radius: 12px; padding: 16px; font: 500 12px/1.8 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    /* playground */
+    .play > *, .flow > *, .hero-grid > * { min-width: 0; }
+    .play { display: grid; grid-template-columns: 260px minmax(0,1fr) minmax(0,1fr); gap: 18px; margin-top: 36px; }
+    @media (max-width: 960px) { .play { grid-template-columns: minmax(0,1fr); } }
+    .play label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 6px; }
+    .play input[type=range] { width: 100%; accent-color: var(--blue); }
+    .sw { width: 30px; height: 30px; border-radius: 9px; border: 3px solid #fff; outline: 2px solid var(--line); margin-right: 8px; transition: transform .3s; }
+    .sw:hover { transform: rotate(45deg); } .sw.on { outline-color: var(--ink); }
+    .demo-area { display: grid; place-items: center; min-height: 250px; }
+    #pgBox { width: 180px; height: 110px; display: grid; place-items: center; color: #fff; font-weight: 700; transition: all .35s cubic-bezier(.2,.9,.2,1.4); }
+
+    /* features */
+    .ftabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 24px; }
+    .ftab { border: 2px solid var(--line); background: var(--surf); border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: 13px; transition: all .3s; }
+    .ftab:hover { border-color: var(--blue); letter-spacing: .04em; }
+    .ftab.on { background: var(--ink); color: var(--surf); border-color: var(--ink); }
+    #fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .flip { perspective: 900px; min-height: 184px; text-align: left; animation: var(--an) .55s cubic-bezier(.2,.9,.2,1.2) both; }
+    .flip > span { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4,.1,.2,1); }
+    .flip .face { grid-area: 1/1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip .back { transform: rotateY(180deg); background: color-mix(in srgb, var(--c) 10%, var(--surf)); border-color: var(--c); }
+    .flip.on > span { transform: rotateY(180deg); }
+    .flip:hover .front i { animation: wiggle .6s; }
+    .flip .face i.big { font-size: 24px; color: var(--c); }
+    .flip h4 { font-weight: 700; margin: 12px 0 6px; } .flip p { font-size: 13px; color: var(--mut); line-height: 1.6; }
+    @keyframes wiggle { 30% { transform: rotate(-18deg) scale(1.2); } 60% { transform: rotate(12deg); } }
+    @keyframes fa0 { from { opacity: 0; transform: translateY(40px); } }
+    @keyframes fa1 { from { opacity: 0; transform: scale(.5); } }
+    @keyframes fa2 { from { opacity: 0; transform: perspective(700px) rotateY(80deg); } }
+    @keyframes fa3 { from { opacity: 0; transform: translateX(-50px) skewX(10deg); } }
+
+    /* architecture */
+    .arch { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; margin-top: 40px; }
+    @media (max-width: 900px) { .arch { grid-template-columns: 1fr; gap: 26px; } }
+    .node { position: relative; text-align: center; border: 2px solid var(--c); border-radius: 18px; background: var(--surf); padding: 20px 10px; font-weight: 700; font-size: 14px; transition: transform .3s, box-shadow .3s; }
+    .node i { display: block; width: 100%; font-size: 24px; color: var(--c); margin-bottom: 8px; }
+    .node:hover, .node.on { transform: translateY(-8px); box-shadow: 0 12px 0 -5px color-mix(in srgb, var(--c) 35%, var(--surf)); }
+    .node:not(:last-child)::before { content: ''; position: absolute; left: calc(100% + 2px); top: 50%; width: 34px; border-top: 3px dashed #94a3b8; }
+    .node:not(:last-child)::after { content: ''; position: absolute; left: calc(100% + 2px); top: calc(50% - 3px); width: 9px; height: 9px; border-radius: 50%; background: var(--c); animation: packet 1.6s linear infinite; }
+    @keyframes packet { to { transform: translateX(26px); } }
+    @media (max-width: 900px) { .node::before, .node::after { display: none; } }
+    #archInfo { margin-top: 24px; min-height: 110px; }
+    #archInfo.swap { animation: sc2 .55s ease both; }
+
+    /* shortcuts + faq */
+    .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 34px; }
+    .key { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 2px solid var(--line); border-radius: 14px; background: var(--surf); padding: 12px 14px; font-size: 13px; transition: transform .15s, border-color .2s; }
+    .key:hover { border-color: var(--amber); }
+    .key kbd { font: 600 11px 'JetBrains Mono', monospace; border: 2px solid var(--ink); border-bottom-width: 5px; border-radius: 8px; padding: 4px 8px; white-space: nowrap; transition: all .12s; }
+    .key.hit { border-color: var(--blue); transform: scale(1.05); } .key.hit kbd { border-bottom-width: 2px; background: rgb(var(--b100)); transform: translateY(3px); }
+    .faq { border: 2px solid var(--line); border-radius: 16px; background: var(--surf); margin-top: 12px; overflow: hidden; transition: border-color .3s; }
+    .faq button { width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: 18px 20px; font-weight: 700; text-align: left; }
+    .faq button span { transition: transform .4s cubic-bezier(.2,.9,.2,1.6); color: var(--blue); font-size: 22px; line-height: 1; }
+    .faq .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+    .faq .ans > div { overflow: hidden; } .faq .ans p { padding: 0 20px 18px; color: var(--mut); font-size: 14px; line-height: 1.7; }
+    .faq.on { border-color: var(--blue); } .faq.on .ans { grid-template-rows: 1fr; } .faq.on button span { transform: rotate(135deg); }
+
+    .cta { border: 2px solid var(--ink); border-radius: 30px; background: var(--surf); text-align: center; padding: 64px 24px; box-shadow: 10px 10px 0 #ccfbf1, -10px -10px 0 rgb(var(--b100)); }
+
+    /* click effects (all are non-interactive overlays) */
+    .fx { position: fixed; z-index: 100; pointer-events: none; }
+    .fx.ring { width: 16px; height: 16px; margin: -8px; border: 3px solid var(--fx); border-radius: 50%; animation: fxRing .6s ease-out forwards; }
+    .fx.square { width: 18px; height: 18px; margin: -9px; border: 3px solid var(--fx); animation: fxSquare .65s ease-out forwards; }
+    .fx.dot { width: 8px; height: 8px; margin: -4px; border-radius: 3px; background: var(--fx); animation: fxFly .65s cubic-bezier(.1,.8,.3,1) forwards; }
+    .fx.line { width: 14px; height: 3px; margin: -1.5px 0 0; border-radius: 3px; background: var(--fx); transform-origin: left center; animation: fxLine .5s ease-out forwards; }
+    .fx.word { font: 700 22px 'Caveat', cursive; color: var(--fx); animation: fxWord .9s ease-out forwards; }
+    @keyframes fxRing { to { transform: scale(5); opacity: 0; } }
+    @keyframes fxSquare { to { transform: rotate(135deg) scale(3.4); opacity: 0; } }
+    @keyframes fxFly { to { transform: translate(var(--dx), var(--dy)) rotate(220deg) scale(.2); opacity: 0; } }
+    @keyframes fxLine { from { transform: rotate(var(--a)) translateX(4px); } to { transform: rotate(var(--a)) translateX(36px) scaleX(.1); opacity: 0; } }
+    @keyframes fxWord { to { transform: translateY(-46px) rotate(-10deg); opacity: 0; } }
+
+    /* custom cursor */
+    #cur, #curDot { position: fixed; left: 0; top: 0; translate: 0 0; transform: translate(-99px,-99px); pointer-events: none; z-index: 120; display: none; }
+    body.has-cursor #cur { display: block; }
+    body.has-cursor:not(.in-editor) #curDot { display: block; }
+    body.has-cursor:not(.in-editor) #landing, body.has-cursor:not(.in-editor) #landing * { cursor: none !important; }
+    #cur > span { display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 2px solid rgb(var(--b600)); border-radius: 50%;
+        font: 700 10px 'JetBrains Mono', monospace; color: #fff; transition: width .25s, height .25s, margin .25s, border-radius .25s, background .25s, border-color .25s, rotate .35s; }
+    #curDot::after { content: ''; display: block; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #0b1220; }
+    #cur[data-c=cross] > span { border-radius: 4px; border-color: #0d9488; rotate: 45deg; }
+    #cur[data-c=frame] > span { width: 44px; height: 30px; margin: -15px 0 0 -22px; border-radius: 3px; border-style: dashed; }
+    #cur[data-c=orbit] > span { border-color: #d97706 transparent; animation: spin 1.2s linear infinite; }
+    #cur[data-c=key] > span { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 8px; border-color: #0b1220; border-bottom-width: 6px; }
+    #cur[data-c=blob] > span { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: transparent; background: rgb(var(--b600) / .16); }
+    #cur.hot > span { width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(13,148,136,.14); }
+    #cur.down > span { scale: .7; }
+    @keyframes spin { to { rotate: 360deg; } }
+    /* in the editor the real pointer stays (resize / move cursors matter); only a small trailing ring is added */
+    body.in-editor #cur > span { width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: .55; border-color: rgb(var(--b400)); }
+    body.in-editor #cur[data-c=panel] > span { border-radius: 8px; border-color: rgb(var(--b400)); }
+    body.in-editor #cur[data-c=code] > span { width: 8px; height: 24px; margin: -12px 0 0 8px; border-radius: 2px; border-color: rgb(var(--b400)); }
+    body.in-editor #cur[data-c=head] > span { border-style: dashed; border-color: #fbbf24; }
+    body.in-editor #cur[data-c=none] > span { opacity: 0; }
+
+    /* page transitions: quiet and quick. The canvas column only fades, so editor measurements stay exact */
+    body.leaving-home #landing { animation: homeOut .28s cubic-bezier(.4,0,1,1) forwards; }
+    body.leaving-editor #app { animation: fadeOut .2s ease-in forwards; }
+    body.entering-home #landing { animation: homeIn .5s cubic-bezier(.16,1,.3,1) both; }
+    body.entering-editor #app > header { animation: fromTop .6s cubic-bezier(.16,1,.3,1) both; }
+    body.entering-editor #leftPanel { animation: fromLeft .65s .05s cubic-bezier(.16,1,.3,1) both; }
+    body.entering-editor #rightPanel { animation: fromRight .65s .05s cubic-bezier(.16,1,.3,1) both; }
+    body.entering-editor #leftPanel + div { animation: fadeIn .55s .14s ease-out both; }
+    @keyframes homeOut { to { opacity: 0; transform: scale(.975); filter: blur(6px); } }
+    @keyframes homeIn { from { opacity: 0; transform: scale(1.015); } }
+    @keyframes fadeOut { to { opacity: 0; } }
+    @keyframes fadeIn { from { opacity: 0; } }
+    @keyframes fromTop { from { opacity: 0; transform: translateY(-16px); } }
+    @keyframes fromLeft { from { opacity: 0; transform: translateX(-28px); } }
+    @keyframes fromRight { from { opacity: 0; transform: translateX(28px); } }
+
+    #app input[type=range], #app input[type=checkbox] { accent-color: rgb(var(--b500)); }
+
+    /* editor interface gradient (canvas content and exported code are not affected) */
+    #app { --flick: linear-gradient(110deg, rgb(var(--b800)), rgb(var(--b600)) 55%, rgb(var(--b700))); }
+    #app .brand-grad { background: linear-gradient(90deg, rgb(var(--b400)), rgb(var(--b300))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #app header .hb-primary, #app header .seg-btn.active, #app .fb.on,
+    #leftPanel button.bg-blue-600, #rightPanel button.bg-blue-600, #stackModal button.bg-blue-600, #histDrawer button.bg-blue-600 { background-image: var(--flick); border-color: transparent; color: #fff; }
+    #app header .hb-primary { box-shadow: 0 0 20px -4px rgb(var(--b600) / .5); }
+
+    /* editor micro-animations. Never applied to the canvas or its ancestors: that would disturb drag / resize maths */
+    #leftPanel [id^=panel-]:not(.hidden) { animation: edSlide .35s ease-out; }
+    #panel-shapes:not(.hidden) { animation-name: edZoom !important; }
+    #panel-images:not(.hidden) { animation-name: edDrop !important; }
+    #panel-grid:not(.hidden) { animation-name: edFlip !important; }
+    #panel-layers:not(.hidden) { animation-name: edRight !important; }
+    #panel-dom:not(.hidden) { animation-name: edBlur !important; }
+    @keyframes edSlide { from { opacity: 0; transform: translateX(-18px); } }
+    @keyframes edRight { from { opacity: 0; transform: translateX(18px); } }
+    @keyframes edZoom { from { opacity: 0; transform: scale(.92); } }
+    @keyframes edDrop { from { opacity: 0; transform: translateY(-18px); } }
+    @keyframes edFlip { from { opacity: 0; transform: perspective(600px) rotateX(-18deg); } }
+    @keyframes edBlur { from { opacity: 0; filter: blur(6px); } }
+    #app header button:active, #leftPanel button:active, #rightPanel button:active, #formatBar button:active, #canvasToolbar button:active { transform: scale(.92); }
+    #app header .hb:hover i { animation: wiggle .5s; }
+    #iconGridContainer button, .shp-btn { transition: transform .2s, border-color .2s; }
+    #iconGridContainer button:hover { transform: translateY(-3px); }
+    .shp-btn:hover .pv { animation: wiggle .6s; }
+    #panel-components > div:hover { transform: translateX(4px); }
+    #stackModal:not(.hidden) > div { animation: edZoom .35s cubic-bezier(.2,.9,.2,1.5); }
+    #histDrawer:not(.hidden), #historyPanel:not(.hidden) { animation: edDrop .3s ease-out; }
+    #toastNotif:not(.hidden) { animation: toastIn .35s cubic-bezier(.2,.9,.2,1.6); }
+    @keyframes toastIn { from { opacity: 0; translate: 0 24px; scale: .85; } }
+
+    @media (prefers-reduced-motion: reduce) {
+        #landing *, #wipe, #app * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+        #landing h1 .ch { opacity: 1; }
+    }
+        /* =====================================================================
+       LIGHT / DARK
+       ===================================================================== */
+    :root[data-ui=light] { color-scheme: light; --s50:13 17 23; --s100:28 33 43; --s200:43 49 60; --s300:63 70 82; --s400:86 93 106; --s500:107 114 128; --s600:154 160 170; --s700:205 208 214; --s800:227 229 233; --s850:236 238 241; --s900:244 245 247; --s925:250 250 250; --s950:255 255 255; }
+    :root[data-ui=dark]  { color-scheme: dark; --s50:240 246 252; --s100:230 237 243; --s200:209 217 224; --s300:177 186 196; --s400:145 152 161; --s500:125 133 144; --s600:84 93 104; --s700:61 68 77; --s800:48 54 61; --s850:33 38 45; --s900:22 27 34; --s925:17 22 29; --s950:13 17 23; }
+    #designCanvas { --s50:240 246 252; --s100:230 237 243; --s200:209 217 224; --s300:177 186 196; --s400:145 152 161; --s500:125 133 144; --s600:84 93 104; --s700:61 68 77; --s800:48 54 61; --s850:33 38 45; --s900:22 27 34; --s925:17 22 29; --s950:13 17 23; }   /* designs look the same in both interface themes, and match the export */
+
+    #app header { overflow-x: auto; scrollbar-width: none; }
+    #app header > div:last-child { flex-shrink: 0; }
+    @media (max-width: 1360px) { #app header .seg-btn span, #app header .l-xl { display: none; } #app header .hname { max-width: 96px; } }
+
+    :root[data-ui=light] #canvasWrapper { background: #eceef2; }
+    :root[data-ui=light] #app .text-white:not(.bg-blue-600):not(#designCanvas *),
+    :root[data-ui=light] #app .hover\:text-white:hover:not(.bg-blue-600):not(#designCanvas *) { color: #1c212b; }
+    :root[data-ui=light] #app :is(.text-blue-300, .text-blue-400, .text-teal-400, .text-blue-200):not(#designCanvas *) { color: rgb(var(--b600)); }
+    :root[data-ui=light] #app :is(.text-emerald-300, .text-emerald-400):not(#designCanvas *) { color: rgb(var(--b700)); }
+    :root[data-ui=light] #app :is(.text-rose-400, .text-amber-300, .text-amber-400):not(#designCanvas *) { color: #be123c; }
+    :root[data-ui=light] #app header .hb-ok { color: rgb(var(--b700)); }
+    :root[data-ui=light] #app header .hb-info { color: rgb(var(--b600)); }
+    :root[data-ui=light] #app header .hb-danger { color: #be123c; }
+    :root[data-ui=light] #app header .brand-grad { background-image: linear-gradient(90deg, rgb(var(--b700)), rgb(var(--b700))); }
+    :root[data-ui=light] #codeOutput .cw { color: #422006; animation-name: codeWordFlashLight; }
+    @keyframes codeWordFlashLight { 0%, 70% { background: rgba(251,191,36,.45); } 100% { background: transparent; box-shadow: none; } }
+
+    :root[data-ui=dark] #landing { --ink: #f1f2f4; --mut: #b4b7bf; --line: #30363d; --surf: #161b22; --soft: #11161d; --tint: #132339; --nav: rgba(13,17,23,.9); --blue: rgb(var(--b400)); background: #0d1117; }
+    :root[data-ui=dark] #landing section[style] { background: #11161d !important; border-color: #30363d !important; }
+    :root[data-ui=dark] #landing footer { border-color: #30363d !important; color: #b4b7bf !important; }
+    :root[data-ui=dark] .lbtn.solid::before { background: rgb(var(--b300)); }
+    :root[data-ui=dark] :is(.lbtn.solid:hover, .mock, .cta) { box-shadow: 8px 10px 0 rgba(96,165,250,.16); }
+    :root[data-ui=dark] .lbtn.ghost::before { background: #21262d; }
+    :root[data-ui=dark] .screen { background-image: radial-gradient(#30363d 1px, transparent 1.4px); }
+    :root[data-ui=dark] .key.hit kbd { background: #1e3a8a; }
+    :root[data-ui=dark] #curDot::after { background: #f1f2f4; }
+    :root[data-ui=dark] #cur[data-c=key] > span { border-color: #f1f2f4; }
+
+    .ui-toggle i { transition: transform .5s cubic-bezier(.2,.9,.2,1.5); }
+    .ui-toggle:hover i { transform: rotate(40deg); }
+    :root.theming * { transition: background-color .35s, border-color .35s, color .35s !important; }
+
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 h-full flex flex-col overflow-hidden select-none">
 
+
+    <!-- =====================================================================
+         LANDING PAGE
+         ===================================================================== -->
+    <div id="landing">
+        <nav class="lnav">
+            <div class="wrap">
+                <span class="logo disp">Flick<span style="color:var(--blue)">UI</span></span>
+                <span style="flex:1"></span>
+                <a data-go="how">How it works</a><a data-go="try">Try it</a><a data-go="features">Features</a><a data-go="arch">Architecture</a><a data-go="keys">Shortcuts</a><a data-go="faq">FAQ</a>
+                <button class="lbtn ghost small ui-toggle" data-fx="ring" title="Light / dark mode" aria-label="Light or dark mode" style="padding:8px 12px"><i class="fa-solid fa-moon"></i></button>
+                <button class="lbtn solid small" data-start data-fx="burst">Get Started</button>
+            </div>
+            <div id="lprog"></div>
+        </nav>
+
+        <section id="hero" data-cur="ring">
+            <canvas id="wave" aria-hidden="true"></canvas>
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="kicker">Visual UI designer and code generator</div>
+                    <h1 class="disp" id="title" aria-label="Flick it, drag it, ship it.">Flick it.<br>Drag it.<br><span class="serif">Ship it.</span></h1>
+                    <p class="lead">FlickUI lets you build a web page by placing blocks, shapes, icons and pictures on a canvas. The code writes itself beside you as <span id="rot" class="mono">HTML</span></p>
+                    <div style="display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 18px">
+                        <button class="lbtn solid" data-start data-fx="burst">Get Started &rarr;</button>
+                        <button class="lbtn ghost" data-go="how" data-fx="ring">See how it works</button>
+                    </div>
+                    <span class="note hand">no sign-up, your work stays in your browser</span>
+                </div>
+                <div class="stage3d" id="stage3d">
+                    <div class="mock" id="mock" aria-hidden="true">
+                        <div class="bar"><i style="background:#fda4af"></i><i style="background:#fcd34d"></i><i style="background:#6ee7b7"></i></div>
+                        <div class="body">
+                            <div class="rail"><span></span><span></span><span></span><span></span></div>
+                            <div class="cv"><div class="blk b1"></div><div class="blk b2"></div><div class="blk b3"></div></div>
+                            <div class="code"><div>&lt;div class="hero"&gt;</div><div>&nbsp;&nbsp;&lt;h1&gt;Hello&lt;/h1&gt;</div><div>&nbsp;&nbsp;&lt;button&gt;Go&lt;/button&gt;</div><div>&lt;/div&gt;</div><div>translate(34px,52px)</div><div>rotate(-6deg)</div></div>
+                        </div>
+                        <div class="floaty" style="left:-26px;top:44%;border-color:#0d9488">drag</div>
+                        <div class="floaty" style="right:-18px;top:-16px;border-color:#2563eb;animation-delay:-1.6s">&lt;/&gt; live</div>
+                        <div class="floaty" style="left:30%;bottom:-20px;border-color:#d97706;animation-delay:-3s">undo &#8630;</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marq" data-cur="ring" aria-hidden="true"><div id="marq"></div></div>
+
+        <section id="how" data-cur="cross">
+            <div class="wrap">
+                <div data-rv="left"><div class="kicker">How to operate it</div><h2 class="disp">Five moves from blank to <span class="serif">finished</span></h2>
+                <p class="lead">Click a step to watch what happens. Each one is something you do in the editor.</p></div>
+                <div class="flow">
+                    <div id="steps" data-rv="rise"></div>
+                    <div class="screen" id="screen" data-rv="zoom">
+                        <div class="scene on">
+                            <div class="chip" style="--c:#2563eb">Blocks &rarr; Action Button, Hero, Navigation Bar</div>
+                            <div class="chip" style="--c:#0d9488">Shapes &rarr; circle, star, arrows, lines</div>
+                            <div class="chip" style="--c:#d97706">Icon Library &rarr; click or drag onto canvas</div>
+                            <div class="chip" style="--c:#059669">Images &rarr; upload or drop a file</div>
+                            <div class="chip" style="--c:#e11d48">+ Text &rarr; or double-click empty canvas</div>
+                        </div>
+                        <div class="scene">
+                            <div class="chip" style="--c:#0d9488">Drag to move &middot; handles to resize &middot; top knob to rotate</div>
+                            <div style="margin:30px auto;width:190px;height:110px;border:2px solid #2563eb;border-radius:10px;background:var(--tint);animation:floaty 3s ease-in-out infinite;display:grid;place-items:center;font-weight:700">190 &times; 110</div>
+                            <p class="hand" style="font-size:24px;color:#d97706;text-align:center">Shift + rotate snaps to 15&deg;</p>
+                        </div>
+                        <div class="scene">
+                            <div class="chip" style="--c:#d97706">Property Inspector (under the canvas)</div>
+                            <div class="pre">Text content      "Get started"
+Tailwind classes  rounded-xl font-bold
+Background        #2563eb
+Gradient          Cobalt
+Shadow            direction 90, blur 18
+Border            2 px</div>
+                            <div class="chip">Format bar: font, size, bold, align, colour</div>
+                        </div>
+                        <div class="scene">
+                            <div class="chip" style="--c:#059669">The right panel updates while you work</div>
+                            <div class="pre">&lt;button class="px-4 py-2 rounded-xl
+        bg-blue-600 text-white"&gt;
+  Click Me
+&lt;/button&gt;</div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">HTML</span><span class="chip">React</span><span class="chip">Vue 3</span><span class="chip">Tokens</span></div>
+                        </div>
+                        <div class="scene">
+                            <div class="chip" style="--c:#e11d48">Save &middot; Ctrl+S (autosave is on too)</div>
+                            <div class="chip" style="--c:#2563eb">Copy or Export the current code</div>
+                            <div class="chip" style="--c:#0d9488">ZIP: every page of the project</div>
+                            <div class="pre">my-site.zip
+  index.html
+  page-2.html
+  css/styles.css
+  js/main.js
+  js/tw-config.js
+  assets/  (your pictures)
+  README.md</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="try" data-cur="orbit" style="background:#f4f8fd;border-block:2px solid #dbe3ef">
+            <div class="wrap">
+                <div data-rv="blur"><div class="kicker">Try it here</div><h2 class="disp">Change a shape, <span class="serif">read the code</span></h2>
+                <p class="lead">A tiny taste of the editor's live sync.</p></div>
+                <div class="play">
+                    <div class="card" data-rv="left">
+                        <label>Colour</label><div id="pgSw"></div>
+                        <label for="pgR">Corner radius</label><input id="pgR" type="range" min="0" max="55" value="18">
+                        <label for="pgA">Rotate</label><input id="pgA" type="range" min="-45" max="45" value="0">
+                        <label for="pgW">Width</label><input id="pgW" type="range" min="90" max="230" value="180">
+                    </div>
+                    <div class="card demo-area" data-rv="zoom" style="--c:#0d9488"><div id="pgBox">FlickUI</div></div>
+                    <div class="pre" id="pgCode" data-rv="right"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" data-cur="frame">
+            <div class="wrap">
+                <div data-rv="wipe"><div class="kicker">Everything inside</div><h2 class="disp">Every tool, <span class="serif">explained</span></h2>
+                <p class="lead">Pick a group, then click a card to flip it and read how to use it.</p></div>
+                <div class="ftabs" id="ftabs" data-rv="rise"></div>
+                <div id="fgrid"></div>
+            </div>
+        </section>
+
+        <section id="arch" data-cur="cross" style="background:#f4fbfa;border-block:2px solid #dbe3ef">
+            <div class="wrap">
+                <div data-rv="right"><div class="kicker">Architecture</div><h2 class="disp">What happens <span class="serif">under the hood</span></h2>
+                <p class="lead">The whole app is one HTML file. There is no server: the page you edit is real DOM, and everything else reads from it. Click a box.</p></div>
+                <div class="arch" id="archNodes" data-rv="flip"></div>
+                <div class="card" id="archInfo" data-rv="rise"></div>
+            </div>
+        </section>
+
+        <section id="keys" data-cur="key">
+            <div class="wrap">
+                <div data-rv="tilt"><div class="kicker">Keyboard</div><h2 class="disp">Fast hands, <span class="serif">fewer clicks</span></h2>
+                <p class="lead">These work inside the editor. Press one now and its card lights up.</p></div>
+                <div class="keys" id="keyList"></div>
+            </div>
+        </section>
+
+        <section id="faq" data-cur="ring">
+            <div class="wrap" style="max-width:820px">
+                <div data-rv="zoom"><div class="kicker">Good to know</div><h2 class="disp">Questions <span class="serif">developers ask</span></h2></div>
+                <div id="faqList"></div>
+            </div>
+        </section>
+
+        <section data-cur="blob">
+            <div class="wrap">
+                <div class="cta" data-rv="flip">
+                    <h2 class="disp">Your canvas is <span class="serif">waiting</span></h2>
+                    <p class="lead" style="margin:0 auto 28px">Open the editor. A sample page is ready the first time, so you can start moving things right away.</p>
+                    <button class="lbtn solid" data-start data-fx="confetti">Get Started &rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align:center;padding:28px;color:#526077;font-size:13px;border-top:2px solid #dbe3ef">FlickUI &middot; design on screen, take the code with you</footer>
+    </div>
+
+    <div id="cur" aria-hidden="true"><span></span></div>
+    <div id="curDot" aria-hidden="true"></div>
+
+    <div id="app">
     <header class="bg-slate-950/90 backdrop-blur border-b border-slate-800/80 px-4 h-14 flex items-center gap-4 shrink-0 z-30">
         <!-- Brand -->
         <div class="flex items-center gap-3 shrink-0">
-            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 p-[1px] shadow-glow-indigo shrink-0">
-                <div class="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center text-indigo-400">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-700 via-blue-500 to-sky-400 p-[1px] shadow-glow-indigo shrink-0">
+                <div class="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center text-blue-400">
                     <i class="fa-solid fa-code text-xs"></i>
                 </div>
             </div>
             <div class="leading-tight whitespace-nowrap">
                 <div class="flex items-center gap-2">
-                    <h1 class="font-bold text-sm tracking-tight text-white">UICraft <span class="text-indigo-400">Pro</span></h1>
-                    <span class="l-2xl-block text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">v3.0 Undo/Redo &amp; Free Transform</span>
+                    <h1 class="font-bold text-sm tracking-tight text-white">Flick<span class="brand-grad">UI</span></h1>
+                    <span class="l-2xl-block text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">v3.0 Undo/Redo &amp; Free Transform</span>
                 </div>
                 <p class="l-2xl-block text-[11px] text-slate-400">Interactive Visual Designer &amp; 1:1 Code Generator</p>
             </div>
         </div>
+
+        <button id="btnHome" class="hb hb-sq" title="Back to the FlickUI home page" aria-label="Home"><i class="fa-solid fa-house"></i></button>
+        <button class="hb hb-sq ui-toggle" title="Light / dark mode" aria-label="Light or dark mode"><i class="fa-solid fa-moon"></i></button>
 
         <!-- Viewport + canvas theme -->
         <div class="seg ml-auto">
@@ -180,17 +665,16 @@
 
         <!-- Project actions -->
         <div class="flex items-center gap-2 min-w-0 shrink">
-            <button onclick="toggleHistory()" class="hb hb-sq" title="Saved websites"><i class="fa-solid fa-clock-rotate-left text-indigo-400"></i><span class="l-2xl">History</span></button>
+            <button onclick="toggleHistory()" class="hb hb-sq" title="Saved websites"><i class="fa-solid fa-clock-rotate-left text-blue-400"></i><span class="l-2xl">History</span></button>
             <button onclick="newProject(false)" class="hb hb-sq" title="New website"><i class="fa-solid fa-plus text-emerald-400"></i></button>
             <button id="projName" onclick="renameProject()" class="hname" title="Rename project">Project</button>
             <span id="saveState" class="hsave"></span>
             <button onclick="saveProject(false)" class="hb hb-ok" title="Save (Ctrl+S)"><i class="fa-solid fa-floppy-disk"></i><span class="l-xl">Save</span></button>
             <button onclick="downloadZip()" class="hb hb-info" title="Download project as ZIP"><i class="fa-solid fa-file-zipper"></i><span class="l-xl">ZIP</span></button>
-            <button onclick="loadPreset('saas')" class="hb h-md" title="Load the Sample SaaS page"><i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i><span class="l-2xl">Sample SaaS</span></button>
+            <button onclick="loadPreset('saas')" class="hb h-md" title="Load the Sample SaaS page"><i class="fa-solid fa-wand-magic-sparkles text-blue-400"></i><span class="l-2xl">Sample SaaS</span></button>
             <button onclick="clearCanvas()" class="hb hb-danger" title="Reset canvas (can be undone)"><i class="fa-solid fa-trash-can"></i><span class="l-2xl">Reset</span></button>
             <button onclick="openStackModal()" class="hb hb-primary" title="Dev Stack"><i class="fa-brands fa-github"></i><span>Dev Stack</span></button>
-            <span id="userChip" class="hchip"></span>
-            <button onclick="logout()" class="hb hb-sq" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>
+            
         </div>
     </header>
 
@@ -201,10 +685,10 @@
             <div class="p-3 border-b border-slate-800/80 space-y-2">
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-                    <input id="globalSearch" type="text" oninput="handleSearchInput()" placeholder="Search components, icons, buttons..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+                    <input id="globalSearch" type="text" oninput="handleSearchInput()" placeholder="Search components, icons, buttons..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
                 </div>
                 <div class="flex items-center gap-1 overflow-x-auto pb-1 text-[11px]" id="tagFilters">
-                    <button onclick="setCategoryFilter('all')" class="cat-btn px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-medium shrink-0">All</button>
+                    <button onclick="setCategoryFilter('all')" class="cat-btn px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-medium shrink-0">All</button>
                     <button onclick="setCategoryFilter('Atomics')" class="cat-btn px-2.5 py-0.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 shrink-0">Atomics</button>
                     <button onclick="setCategoryFilter('Marketing')" class="cat-btn px-2.5 py-0.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 shrink-0">Marketing</button>
                     <button onclick="setCategoryFilter('Forms')" class="cat-btn px-2.5 py-0.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 shrink-0">Forms</button>
@@ -216,7 +700,7 @@
                 <button onclick="switchLeftTab('components')" id="left-tab-components" class="flex-1 py-2 text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-1">
                     <i class="fa-solid fa-cubes text-[11px]"></i> Blocks
                 </button>
-                <button onclick="switchLeftTab('icons')" id="left-tab-icons" class="flex-1 py-2 text-indigo-400 border-b-2 border-indigo-500 font-semibold transition flex items-center justify-center gap-1">
+                <button onclick="switchLeftTab('icons')" id="left-tab-icons" class="flex-1 py-2 text-blue-400 border-b-2 border-blue-500 font-semibold transition flex items-center justify-center gap-1">
                     <i class="fa-solid fa-icons text-[11px]"></i> Icon Library
                 </button>
                 <button onclick="switchLeftTab('shapes')" id="left-tab-shapes" class="flex-1 py-2 text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-1"><i class="fa-solid fa-shapes text-[11px]"></i> Shapes</button>
@@ -231,32 +715,32 @@
             <div id="panel-components" class="flex-1 overflow-y-auto p-3 space-y-2 hidden"></div>
 
             <div id="panel-icons" class="flex-1 overflow-y-auto p-3 space-y-3">
-                <div class="text-[11px] text-slate-400 bg-indigo-500/10 border border-indigo-500/20 p-2.5 rounded-xl flex items-start gap-2">
-                    <i class="fa-solid fa-circle-info text-indigo-400 text-xs mt-0.5"></i>
+                <div class="text-[11px] text-slate-400 bg-blue-500/10 border border-blue-500/20 p-2.5 rounded-xl flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info text-blue-400 text-xs mt-0.5"></i>
                     <span><strong>Click</strong> an icon or <strong>drag it onto the canvas</strong>. Floating icons can be moved, resized, rotated, minimized and maximized freely.</span>
                 </div>
 
                 <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 text-[11px]">
-                    <button id="mode-float" onclick="setIconMode('float')" class="flex-1 px-2 py-1 rounded-lg font-medium bg-indigo-600 text-white transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-up-down-left-right"></i> Floating (movable)</button>
+                    <button id="mode-float" onclick="setIconMode('float')" class="flex-1 px-2 py-1 rounded-lg font-medium bg-blue-600 text-white transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-up-down-left-right"></i> Floating (movable)</button>
                     <button id="mode-into" onclick="setIconMode('into')" class="flex-1 px-2 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-arrow-right-to-bracket"></i> Into selection</button>
                 </div>
 
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-                    <input id="iconSearchInput" type="text" oninput="filterIconGrid()" placeholder="Filter icons (e.g. search, check, gear, heart)..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-1 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+                    <input id="iconSearchInput" type="text" oninput="filterIconGrid()" placeholder="Filter icons (e.g. search, check, gear, heart)..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500">
                 </div>
 
                 <div id="iconGridContainer" class="grid grid-cols-4 gap-2"></div>
             </div>
 
             <div id="panel-shapes" class="flex-1 overflow-y-auto p-3 space-y-3 hidden">
-                <div class="text-[11px] text-slate-400 bg-indigo-500/10 border border-indigo-500/20 p-2.5 rounded-xl">Click a shape to add it. Fill = <strong>Background Hex</strong> (arrows use it too), outline = <strong>Border</strong> in the inspector. Double-click a shape to type text inside it.</div>
+                <div class="text-[11px] text-slate-400 bg-blue-500/10 border border-blue-500/20 p-2.5 rounded-xl">Click a shape to add it. Fill = <strong>Background Hex</strong> (arrows use it too), outline = <strong>Border</strong> in the inspector. Double-click a shape to type text inside it.</div>
                 <div id="shapeGrid" class="grid grid-cols-3 gap-2"></div>
             </div>
 
             <div id="panel-images" class="flex-1 overflow-y-auto p-3 space-y-3 hidden">
-                <label for="imgFile" class="block border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-xl p-5 text-center cursor-pointer text-xs text-slate-400 transition">
-                    <i class="fa-solid fa-cloud-arrow-up text-indigo-400 text-xl mb-2 block"></i>Click to upload pictures<br><span class="text-[10px] text-slate-500">or drop image files onto the canvas</span>
+                <label for="imgFile" class="block border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-xl p-5 text-center cursor-pointer text-xs text-slate-400 transition">
+                    <i class="fa-solid fa-cloud-arrow-up text-blue-400 text-xl mb-2 block"></i>Click to upload pictures<br><span class="text-[10px] text-slate-500">or drop image files onto the canvas</span>
                 </label>
                 <input id="imgFile" type="file" accept="image/*" multiple class="hidden" onchange="addImages(this.files); this.value=''">
                 <div id="imgCtl" class="space-y-2 text-[11px] text-slate-400 opacity-50 pointer-events-none">
@@ -284,7 +768,7 @@
                         <label>Gutter<input id="gGutter" type="number" min="0" max="64" value="24" oninput="gridChange()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-slate-200"></label>
                         <label>Margin<input id="gMargin" type="number" min="0" max="200" value="24" oninput="gridChange()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-slate-200"></label>
                     </div>
-                    <div class="flex items-center gap-2"><input id="gColor" type="color" value="#6366f1" oninput="gridChange()" class="w-7 h-7 rounded border-0 bg-transparent"><input id="gOpacity" type="range" min="5" max="100" value="30" oninput="gridChange()" class="flex-1" title="Grid opacity"></div>
+                    <div class="flex items-center gap-2"><input id="gColor" type="color" value="#3b82f6" oninput="gridChange()" class="w-7 h-7 rounded border-0 bg-transparent"><input id="gOpacity" type="range" min="5" max="100" value="30" oninput="gridChange()" class="flex-1" title="Grid opacity"></div>
                     <select id="gFront" onchange="gridChange()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200"><option value="0">Show behind content</option><option value="1">Show above content</option></select>
                     <label class="flex items-center gap-2"><input id="gSnap" type="checkbox" onchange="gridChange()"> Snap movement to cell size</label>
                     <p class="text-slate-500">The grid is placed inside the selected element only (not the whole page) and is included in the generated HTML / React / Vue code. Pick “No grid” to remove it.</p>
@@ -323,10 +807,10 @@
             <div id="canvasToolbar" class="flex items-center gap-2 px-3 py-1.5 border-b border-slate-800/80 bg-slate-950 shrink-0 text-xs relative z-30">
                 <div class="flex items-center gap-1">
                     <button id="btnUndo" onclick="undo()" title="Undo (Ctrl+Z)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate-left text-indigo-400"></i> Undo
+                        <i class="fa-solid fa-rotate-left text-blue-400"></i> Undo
                     </button>
                     <button id="btnRedo" onclick="redo()" title="Redo (Ctrl+Y / Ctrl+Shift+Z)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5">
-                        Redo <i class="fa-solid fa-rotate-right text-indigo-400"></i>
+                        Redo <i class="fa-solid fa-rotate-right text-blue-400"></i>
                     </button>
                     <button onclick="toggleHistoryPanel()" title="Show history" class="bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800 px-2 py-1 rounded-lg transition font-mono-code text-[10px] flex items-center gap-1.5">
                         <i class="fa-solid fa-clock-rotate-left"></i> <span id="historyInfo">1/1</span>
@@ -348,9 +832,9 @@
                 </button>
 
                 <div class="flex-1"></div>
-                <span class="text-[10px] text-slate-500 hidden xl:inline">Drag = move · Shift+drag = whole block · Dbl-click = edit text · Ctrl+[ / ] = layer order · Del = delete · Arrows = nudge · Ctrl+D = duplicate</span>
+                <span class="text-[10px] text-slate-500 hidden 2xl:block min-w-0 truncate" title="Drag = move · Shift+drag = whole block · Dbl-click = edit text · Ctrl+[ / ] = layer order · Del = delete · Arrows = nudge · Ctrl+D = duplicate">Drag = move · Shift+drag = whole block · Dbl-click = edit text · Ctrl+[ / ] = layer order · Del = delete · Arrows = nudge · Ctrl+D = duplicate</span>
                 <button id="btnFocus" onclick="toggleFocusMode()" title="Maximize the canvas (hide side panels)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-expand text-indigo-400" id="focusIcon"></i> <span id="focusText">Focus</span>
+                    <i class="fa-solid fa-expand text-blue-400" id="focusIcon"></i> <span id="focusText">Focus</span>
                 </button>
 
                 <div id="historyPanel" class="hidden absolute right-3 top-full mt-1 w-72 max-h-72 overflow-y-auto bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1"></div>
@@ -373,7 +857,7 @@
                 <button class="fb" data-c="justify" onclick="fmtAlign('justify')" title="Justify"><i class="fa-solid fa-align-justify"></i></button>
                 <span class="w-px h-4 bg-slate-800 shrink-0"></span>
                 <label class="flex items-center gap-1 text-slate-400 shrink-0" title="Text colour">A<input type="color" value="#ffffff" oninput="fmtColor(this.value)" class="w-6 h-6 bg-transparent border-0 p-0"></label>
-                <label class="flex items-center gap-1 text-slate-400 shrink-0" title="Highlight / fill colour"><i class="fa-solid fa-fill-drip"></i><input type="color" value="#6366f1" oninput="fmtHilite(this.value)" class="w-6 h-6 bg-transparent border-0 p-0"></label>
+                <label class="flex items-center gap-1 text-slate-400 shrink-0" title="Highlight / fill colour"><i class="fa-solid fa-fill-drip"></i><input type="color" value="#3b82f6" oninput="fmtHilite(this.value)" class="w-6 h-6 bg-transparent border-0 p-0"></label>
                 <span class="w-px h-4 bg-slate-800 shrink-0"></span>
                 <button class="fb" onclick="layerOp('front')" title="Bring to front"><i class="fa-solid fa-angles-up"></i></button>
                 <button class="fb" onclick="layerOp('forward')" title="Bring forward"><i class="fa-solid fa-angle-up"></i></button>
@@ -385,7 +869,7 @@
             <div class="flex-1 overflow-auto p-6 flex items-start justify-center relative" id="canvasWrapper">
                 <div id="designCanvas" class="bg-slate-900 text-slate-100 rounded-2xl shadow-2xl min-h-[550px] w-full p-6 relative flex flex-col gap-4 border border-slate-800/80 shrink-0">
                     <div id="emptyCanvasHint" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 border-2 border-dashed border-slate-800 rounded-2xl p-6 pointer-events-none hidden">
-                        <div class="w-12 h-12 rounded-2xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center text-indigo-400 text-xl mb-3 shadow-glow-indigo">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center text-blue-400 text-xl mb-3 shadow-glow-indigo">
                             <i class="fa-solid fa-layer-group"></i>
                         </div>
                         <p class="font-semibold text-slate-300 text-sm">Interactive Visual Canvas</p>
@@ -422,9 +906,9 @@
                     <div class="flex items-center gap-2">
                         <button onclick="toggleInspector()" id="btnInspector" class="w-6 h-6 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 text-[10px]" title="Minimize / maximize inspector"><i class="fa-solid fa-chevron-down" id="inspectorChevron"></i></button>
                         <span class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="fa-solid fa-sliders text-indigo-400"></i> Property Inspector
+                            <i class="fa-solid fa-sliders text-blue-400"></i> Property Inspector
                         </span>
-                        <span id="inspectorTag" class="text-[10px] font-mono-code text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-500/20">No selection</span>
+                        <span id="inspectorTag" class="text-[10px] font-mono-code text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-md border border-blue-500/20">No selection</span>
                         <span id="breadcrumbTag" class="text-[10px] text-slate-500 hidden md:inline"></span>
                     </div>
                     <div class="flex items-center gap-1.5">
@@ -438,28 +922,30 @@
                 <div id="inspectorControls" class="grid grid-cols-2 md:grid-cols-6 gap-3 text-xs opacity-50 pointer-events-none">
                     <div class="col-span-2">
                         <label class="block text-[11px] font-medium text-slate-400 mb-1">Direct Text Content</label>
-                        <input id="propText" type="text" oninput="updateTargetContent()" placeholder="Double-click on canvas or edit here..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-indigo-500">
+                        <input id="propText" type="text" oninput="updateTargetContent()" placeholder="Double-click on canvas or edit here..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-blue-500">
                     </div>
                     <div class="col-span-2">
                         <label class="block text-[11px] font-medium text-slate-400 mb-1">Icon Class Name (FontAwesome)</label>
                         <div class="flex items-center gap-1">
-                            <input id="propIconClass" type="text" oninput="updateTargetIcon()" placeholder="fa-solid fa-star" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500">
-                            <button onclick="switchLeftTab('icons')" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs shrink-0" title="Pick from Icon Library"><i class="fa-solid fa-icons"></i></button>
+                            <input id="propIconClass" type="text" oninput="updateTargetIcon()" placeholder="fa-solid fa-star" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500">
+                            <button onclick="switchLeftTab('icons')" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs shrink-0" title="Pick from Icon Library"><i class="fa-solid fa-icons"></i></button>
                         </div>
                     </div>
                     <div class="col-span-2">
                         <label class="block text-[11px] font-medium text-slate-400 mb-1">Tailwind Utilities / Classes</label>
-                        <input id="propClasses" type="text" oninput="updateTargetClasses()" placeholder="e.g. text-indigo-400 font-bold p-3 shadow-lg" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500">
+                        <input id="propClasses" type="text" oninput="updateTargetClasses()" placeholder="e.g. text-blue-400 font-bold p-3 shadow-lg" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500">
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-medium text-slate-400 mb-1">Gradient Preset</label>
                         <select id="propGradient" onchange="applyGradientPreset(this.value)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200">
                             <option value="none">Solid / Default</option>
-                            <option value="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900">Linear Dark</option>
-                            <option value="bg-gradient-to-r from-indigo-600 to-cyan-500">Indigo -> Cyan</option>
-                            <option value="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600">Synthwave</option>
-                            <option value="bg-gradient-to-r from-emerald-500 to-teal-700">Emerald</option>
+                            <option value="bg-gradient-to-r from-blue-800 via-blue-600 to-sky-500">Flick Blue</option>
+                            <option value="bg-gradient-to-r from-blue-700 to-blue-500">Cobalt</option>
+                            <option value="bg-gradient-to-r from-sky-700 to-blue-600">Ocean</option>
+                            <option value="bg-gradient-to-r from-indigo-700 to-blue-600">Royal</option>
+                            <option value="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900">Midnight Navy</option>
+                            <option value="bg-gradient-to-r from-slate-100 to-blue-100">Soft Mist</option>
                         </select>
                     </div>
                     <div>
@@ -492,39 +978,39 @@
                             <option value="shadow-sm">Small</option>
                             <option value="shadow-md">Medium</option>
                             <option value="shadow-2xl">Heavy Depth</option>
-                            <option value="shadow-glow-indigo">Indigo Glow</option>
+                            <option value="shadow-glow-indigo">Blue Glow</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[11px] font-medium text-slate-400 mb-1">Background Hex</label>
                         <div class="flex items-center gap-1.5">
                             <input id="propBgPicker" type="color" oninput="syncColorInput('propBg', this.value)" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
-                            <input id="propBg" type="text" oninput="updateTargetColors('bg')" placeholder="#1e293b" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500">
+                            <input id="propBg" type="text" oninput="updateTargetColors('bg')" placeholder="#27272b" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500">
                         </div>
                     </div>
                     <div>
                         <label class="block text-[11px] font-medium text-slate-400 mb-1">Text Color Hex</label>
                         <div class="flex items-center gap-1.5">
                             <input id="propTextPicker" type="color" oninput="syncColorInput('propTextColor', this.value)" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent">
-                            <input id="propTextColor" type="text" oninput="updateTargetColors('text')" placeholder="#f8fafc" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500">
+                            <input id="propTextColor" type="text" oninput="updateTargetColors('text')" placeholder="#fafafa" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500">
                         </div>
                     </div>
 
                     <!-- Transform row -->
                     <div class="col-span-2 md:col-span-6 border-t border-slate-800/80 pt-2 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-up-down-left-right text-cyan-400"></i> Transform — move · resize · rotate · scale</span>
+                        <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-up-down-left-right text-teal-400"></i> Transform — move · resize · rotate · scale</span>
                         <span class="text-[10px] text-slate-500">Drag on canvas, use handles, or type exact values</span>
                     </div>
-                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">X offset (px)</label><input id="propX" type="number" step="1" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
-                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Y offset (px)</label><input id="propY" type="number" step="1" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
-                    <div><label id="lblW" class="block text-[11px] font-medium text-slate-400 mb-1">Width (px)</label><input id="propW" type="number" min="1" placeholder="auto" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
-                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Height (px)</label><input id="propH" type="number" min="1" placeholder="auto" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
-                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Scale (%)</label><input id="propScale" type="number" min="5" step="5" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
-                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Rotate (deg)</label><input id="propRot" type="number" step="1" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
+                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">X offset (px)</label><input id="propX" type="number" step="1" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500"></div>
+                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Y offset (px)</label><input id="propY" type="number" step="1" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500"></div>
+                    <div><label id="lblW" class="block text-[11px] font-medium text-slate-400 mb-1">Width (px)</label><input id="propW" type="number" min="1" placeholder="auto" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500"></div>
+                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Height (px)</label><input id="propH" type="number" min="1" placeholder="auto" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500"></div>
+                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Scale (%)</label><input id="propScale" type="number" min="5" step="5" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500"></div>
+                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Rotate (deg)</label><input id="propRot" type="number" step="1" oninput="onTransformInput()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500"></div>
                     <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Opacity <span id="propOpacityV"></span></label><input id="propOpacity" type="range" min="0" max="100" value="100" oninput="setOpacity(this.value)" class="w-full mt-1.5"></div>
-                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Border (px)</label><input id="propBorderW" type="number" min="0" max="40" oninput="setBorder()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-indigo-500"></div>
-                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Border colour</label><input id="propBorderC" type="color" value="#94a3b8" oninput="setBorder(true)" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent"></div>
-                    <div class="col-span-2 md:col-span-6 border-t border-slate-800/80 pt-2 text-[11px] font-bold text-slate-300 uppercase tracking-wider"><i class="fa-solid fa-circle-half-stroke text-cyan-400"></i> Shadow — box &amp; text</div>
+                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Border (px)</label><input id="propBorderW" type="number" min="0" max="40" oninput="setBorder()" class="tf-input w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono-code text-[11px] focus:outline-none focus:border-blue-500"></div>
+                    <div><label class="block text-[11px] font-medium text-slate-400 mb-1">Border colour</label><input id="propBorderC" type="color" value="#a1a1aa" oninput="setBorder(true)" class="w-7 h-7 rounded border-0 cursor-pointer bg-transparent"></div>
+                    <div class="col-span-2 md:col-span-6 border-t border-slate-800/80 pt-2 text-[11px] font-bold text-slate-300 uppercase tracking-wider"><i class="fa-solid fa-circle-half-stroke text-teal-400"></i> Shadow — box &amp; text</div>
                     <div><label class="block text-[11px] text-slate-400 mb-1">Direction (deg)</label><input id="shAng" type="number" value="90" step="15" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Distance (px)</label><input id="shDist" type="number" value="0" min="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Blur (px)</label><input id="shB" type="number" value="0" min="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Spread (px)</label><input id="shS" type="number" value="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Intensity %</label><input id="shO" type="range" min="0" max="100" value="40" oninput="setShadow()" class="w-full mt-1"></div><div><label class="block text-[11px] text-slate-400 mb-1">Shadow colour</label><input id="shC" type="color" value="#000000" oninput="setShadow()" class="w-7 h-7 rounded border-0 bg-transparent"></div><div><label class="block text-[11px] text-slate-400 mb-1">Text shadow dist</label><input id="tsD" type="number" value="0" min="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Text blur (px)</label><input id="tsB" type="number" value="0" min="0" oninput="setShadow()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-slate-200 font-mono-code text-[11px]"></div><div><label class="block text-[11px] text-slate-400 mb-1">Text shadow colour</label><input id="tsC" type="color" value="#000000" oninput="setShadow()" class="w-7 h-7 rounded border-0 bg-transparent"></div>
                 </div>
             </div>
@@ -534,16 +1020,16 @@
         <div id="rightPanel" class="w-[480px] border-l border-slate-800/80 bg-slate-950 flex flex-col shrink-0">
             <div class="p-3 border-b border-slate-800/80 flex items-center justify-between shrink-0">
                 <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
-                    <button onclick="switchFramework('html')" id="fw-html" class="px-2.5 py-1 font-medium rounded-lg bg-indigo-600 text-white transition">HTML/Tailwind</button>
+                    <button onclick="switchFramework('html')" id="fw-html" class="px-2.5 py-1 font-medium rounded-lg bg-blue-600 text-white transition">HTML/Tailwind</button>
                     <button onclick="switchFramework('react')" id="fw-react" class="px-2.5 py-1 font-medium rounded-lg text-slate-400 hover:text-white transition">React</button>
                     <button onclick="switchFramework('vue')" id="fw-vue" class="px-2.5 py-1 font-medium rounded-lg text-slate-400 hover:text-white transition">Vue 3</button>
                     <button onclick="switchFramework('tokens')" id="fw-tokens" class="px-2.5 py-1 font-medium rounded-lg text-slate-400 hover:text-white transition">Tokens</button>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <button onclick="copyCodeToClipboard()" class="text-xs bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
-                        <i class="fa-regular fa-copy text-indigo-400"></i> Copy
+                        <i class="fa-regular fa-copy text-blue-400"></i> Copy
                     </button>
-                    <button onclick="downloadCodeFile()" class="text-xs bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                    <button onclick="downloadCodeFile()" class="text-xs bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
                         <i class="fa-solid fa-download text-xs"></i> Export
                     </button>
                 </div>
@@ -566,26 +1052,9 @@
     </div>
 
     
-    <div id="authScreen" class="hidden fixed inset-0 z-[60] bg-slate-950 flex items-center justify-center p-4">
-        <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl select-text">
-            <div class="flex items-center gap-2 mb-1"><i class="fa-solid fa-code text-indigo-400"></i><span class="font-bold text-white">UICraft <span class="text-indigo-400">Pro</span></span></div>
-            <h2 id="aTitle" class="text-lg font-bold text-white mb-4">Welcome back</h2>
-            <div class="space-y-2.5 text-xs">
-                <input id="aEmail" type="email" autocomplete="email" placeholder="Email" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
-                <input id="aPass" type="password" autocomplete="current-password" placeholder="Password (min 8 characters)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
-                <div id="aPass2Wrap" class="hidden"><input id="aPass2" type="password" autocomplete="new-password" placeholder="Confirm password" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500"></div>
-                <p id="aErr" class="text-rose-400 min-h-[16px]"></p>
-                <button id="aSubmit" onclick="authSubmit()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl">Sign in</button>
-                <div class="flex items-center gap-2 text-slate-600"><span class="flex-1 h-px bg-slate-800"></span>or<span class="flex-1 h-px bg-slate-800"></span></div>
-                <button onclick="oauth('Google')" class="w-full py-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 rounded-xl flex items-center justify-center gap-2"><i class="fa-brands fa-google text-rose-400"></i> Continue with Google</button>
-                <button onclick="oauth('GitHub')" class="w-full py-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 rounded-xl flex items-center justify-center gap-2"><i class="fa-brands fa-github"></i> Continue with GitHub</button>
-                <button id="aSwitch" onclick="authMode(AUTH_MODE==='in'?'up':'in')" class="w-full text-slate-400 pt-1"></button>
-            </div>
-        </div>
-    </div>
     <div id="histDrawer" class="hidden fixed left-3 top-14 z-40 w-72 max-h-[70vh] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-2 flex flex-col">
         <div class="flex items-center justify-between px-2 py-1"><span class="text-[11px] uppercase tracking-wider text-slate-400">Your websites</span>
-            <button onclick="newProject(false)" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-2 py-1"><i class="fa-solid fa-plus"></i> New</button></div>
+            <button onclick="newProject(false)" class="text-xs bg-blue-600 hover:bg-blue-500 text-white rounded-lg px-2 py-1"><i class="fa-solid fa-plus"></i> New</button></div>
         <div id="histList" class="overflow-y-auto space-y-0.5"></div>
     </div>
     <div id="toastNotif" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-2 backdrop-blur shadow-lg hidden">
@@ -597,21 +1066,21 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-cubes text-indigo-400 text-xl"></i>
+                    <i class="fa-solid fa-cubes text-blue-400 text-xl"></i>
                     <h3 class="font-bold text-slate-100 text-base">Open Source Developer Stack</h3>
                 </div>
                 <button onclick="closeStackModal()" class="text-slate-400 hover:text-white text-lg">×</button>
             </div>
             <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-                UICraft Studio Pro is built with browser-native APIs and open-source tools to give you instant inline design and 1:1 code export without external servers.
+                FlickUI is built with browser-native APIs and open-source tools to give you instant inline design and 1:1 code export without external servers.
             </p>
             <div class="space-y-2.5 text-xs">
                 <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
-                    <p class="font-semibold text-indigo-400 flex items-center gap-1.5"><i class="fa-solid fa-icons"></i> FontAwesome Icon Search Suite</p>
+                    <p class="font-semibold text-blue-400 flex items-center gap-1.5"><i class="fa-solid fa-icons"></i> FontAwesome Icon Search Suite</p>
                     <p class="text-slate-400 mt-0.5">Filter vector glyphs, click or drag them onto the canvas, then move / resize / rotate them freely.</p>
                 </div>
                 <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
-                    <p class="font-semibold text-cyan-400 flex items-center gap-1.5"><i class="fa-solid fa-rotate-left"></i> Full Undo / Redo History</p>
+                    <p class="font-semibold text-teal-400 flex items-center gap-1.5"><i class="fa-solid fa-rotate-left"></i> Full Undo / Redo History</p>
                     <p class="text-slate-400 mt-0.5">Ctrl+Z / Ctrl+Y cover every add, move, resize, rotate, text edit, style change and delete.</p>
                 </div>
                 <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
@@ -620,10 +1089,12 @@
                 </div>
             </div>
             <div class="mt-6 flex justify-end">
-                <button onclick="closeStackModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs rounded-xl shadow-glow-indigo transition">Close Guide</button>
+                <button onclick="closeStackModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs rounded-xl shadow-glow-indigo transition">Close Guide</button>
             </div>
         </div>
     </div>
+
+    </div><!-- /#app -->
 
     <script>
     /* =====================================================================
@@ -744,12 +1215,12 @@
 
     const COMPONENT_LIBRARY = [
         { id:'atom-button', name:'Action Button', category:'Atomics', icon:'fa-square-check',
-          html:`<button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl shadow-glow-indigo transition flex items-center gap-2">
+          html:`<button class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl shadow-glow-indigo transition flex items-center gap-2">
     <i class="fa-solid fa-rocket"></i>
     <span>Click Me</span>
 </button>` },
         { id:'atom-badge', name:'Status Badge', category:'Atomics', icon:'fa-tag',
-          html:`<span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold rounded-full inline-flex items-center gap-1.5 w-max">
+          html:`<span class="px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold rounded-full inline-flex items-center gap-1.5 w-max">
     <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i> New Release
 </span>` },
         { id:'atom-input', name:'Search / Text Input', category:'Forms', icon:'fa-i-cursor',
@@ -765,18 +1236,18 @@
     </div>
     <div class="text-2xl font-bold text-white tracking-tight font-mono-code">1,280</div>
     <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
-        <div class="bg-indigo-500 h-full w-[65%] rounded-full"></div>
+        <div class="bg-blue-500 h-full w-[65%] rounded-full"></div>
     </div>
 </div>` },
         { id:'hero-glass', name:'Hero Section Block', category:'Marketing', icon:'fa-wand-magic-sparkles',
           html:`<div class="p-8 bg-slate-900/80 border border-slate-800 rounded-2xl backdrop-blur-xl shadow-glow-indigo w-full text-slate-100 flex flex-col gap-4">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 w-max">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 w-max">
         <i class="fa-solid fa-code text-[10px]"></i> Developer Workbench
     </div>
     <h1 class="text-3xl font-extrabold text-white tracking-tight leading-tight">Build Sleek UI Components</h1>
     <p class="text-sm text-slate-400 max-w-lg leading-relaxed">Design visual layouts on screen and instantly export precise HTML, React, and Vue code.</p>
     <div class="flex items-center gap-3 pt-2">
-        <button class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl shadow-glow-indigo transition flex items-center gap-2">
+        <button class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl shadow-glow-indigo transition flex items-center gap-2">
             <i class="fa-solid fa-bolt"></i> Get Started
         </button>
     </div>
@@ -784,15 +1255,15 @@
         { id:'navbar-dev', name:'Navigation Bar', category:'Navigation', icon:'fa-bars',
           html:`<div class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-5 py-3 flex items-center justify-between shadow-md">
     <div class="flex items-center gap-2 font-bold text-sm text-white">
-        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-mono-code">&lt;/&gt;</span>
+        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-mono-code">&lt;/&gt;</span>
         <span>StudioApp</span>
     </div>
     <div class="flex items-center gap-5 text-xs text-slate-400 font-medium">
-        <a href="#" class="hover:text-indigo-400 transition">Overview</a>
-        <a href="#" class="hover:text-indigo-400 transition">Components</a>
-        <a href="#" class="hover:text-indigo-400 transition">Docs</a>
+        <a href="#" class="hover:text-blue-400 transition">Overview</a>
+        <a href="#" class="hover:text-blue-400 transition">Components</a>
+        <a href="#" class="hover:text-blue-400 transition">Docs</a>
     </div>
-    <button class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg shadow-glow-indigo transition flex items-center gap-1.5">
+    <button class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow-glow-indigo transition flex items-center gap-1.5">
         <i class="fa-solid fa-user"></i> Login
     </button>
 </div>` }
@@ -994,7 +1465,7 @@
             const b = document.createElement('button');
             const cur = i === H.i;
             b.className = 'w-full text-left px-2 py-1 rounded-lg text-[11px] flex items-center justify-between transition ' +
-                (cur ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/40' : (i > H.i ? 'text-slate-600 hover:bg-slate-800' : 'text-slate-300 hover:bg-slate-800'));
+                (cur ? 'bg-blue-600/20 text-blue-300 border border-blue-500/40' : (i > H.i ? 'text-slate-600 hover:bg-slate-800' : 'text-slate-300 hover:bg-slate-800'));
             b.innerHTML = `<span class="truncate"></span><span class="font-mono-code text-[10px] text-slate-500">#${i}</span>`;
             b.firstChild.textContent = H.stack[i].label;
             b.onclick = () => jumpTo(i);
@@ -1013,10 +1484,10 @@
             icon.name.toLowerCase().includes(query) || icon.class.toLowerCase().includes(query) || icon.tags.some(t => t.includes(query))
         ).forEach(icon => {
             const btn = document.createElement('button');
-            btn.className = 'p-3 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-indigo-500/50 rounded-xl flex flex-col items-center justify-center gap-1.5 group transition text-slate-300 hover:text-white';
+            btn.className = 'p-3 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-blue-500/50 rounded-xl flex flex-col items-center justify-center gap-1.5 group transition text-slate-300 hover:text-white';
             btn.title = `Click or drag onto canvas: ${icon.name}`;
             btn.draggable = true;
-            btn.innerHTML = `<i class="${icon.class} text-base group-hover:scale-125 transition text-indigo-400"></i>
+            btn.innerHTML = `<i class="${icon.class} text-base group-hover:scale-125 transition text-blue-400"></i>
                 <span class="text-[9px] text-slate-400 group-hover:text-slate-200 truncate w-full text-center">${icon.name}</span>`;
             btn.onclick = () => handleIconSelection(icon.class);
             btn.addEventListener('dragstart', e => {
@@ -1029,8 +1500,8 @@
     }
     function setIconMode(m) {
         iconMode = m;
-        $('mode-float').className = 'flex-1 px-2 py-1 rounded-lg font-medium transition flex items-center justify-center gap-1.5 ' + (m === 'float' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white');
-        $('mode-into').className = 'flex-1 px-2 py-1 rounded-lg font-medium transition flex items-center justify-center gap-1.5 ' + (m === 'into' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white');
+        $('mode-float').className = 'flex-1 px-2 py-1 rounded-lg font-medium transition flex items-center justify-center gap-1.5 ' + (m === 'float' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white');
+        $('mode-into').className = 'flex-1 px-2 py-1 rounded-lg font-medium transition flex items-center justify-center gap-1.5 ' + (m === 'into' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white');
     }
     const faTokens = cls => cls.split(/\s+/).filter(t => /^fa-/.test(t) || ['fas','far','fab','fal'].includes(t));
     const nonFaTokens = cls => cls.split(/\s+/).filter(t => t && !(/^fa-/.test(t) || ['fas','far','fab','fal'].includes(t)));
@@ -1055,7 +1526,7 @@
     }
     function placeFloatingIcon(iconClass, pt) {
         withBatch('Add icon', () => {
-            const wrap = addComponentToCanvas(`<i class="${iconClass} text-indigo-400" style="font-size:36px"></i>`, { select: true });
+            const wrap = addComponentToCanvas(`<i class="${iconClass} text-blue-400" style="font-size:36px"></i>`, { select: true });
             const el = wrap.firstElementChild;
             let x, y;
             if (pt) { x = pt.x; y = pt.y; }
@@ -1088,11 +1559,11 @@
             card.className = 'p-3 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-slate-700 rounded-xl cursor-pointer transition flex items-center justify-between group';
             card.innerHTML = `
                 <div class="flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-indigo-400 text-xs group-hover:scale-110 transition"><i class="fa-solid ${comp.icon}"></i></div>
+                    <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 text-xs group-hover:scale-110 transition"><i class="fa-solid ${comp.icon}"></i></div>
                     <div><p class="text-xs font-semibold text-slate-200">${comp.name}</p><p class="text-[10px] text-slate-500">${comp.category}</p></div>
                 </div>
-                <i class="fa-solid fa-plus text-xs text-slate-600 group-hover:text-indigo-400 transition"></i>`;
-            card.onclick = () => { withBatch('Add ' + comp.name, () => addComponentToCanvas(comp.html)); };
+                <i class="fa-solid fa-plus text-xs text-slate-600 group-hover:text-blue-400 transition"></i>`;
+            card.onclick = () => { withBatch('Add ' + comp.name, () => addComponentToCanvas(blockHtml(comp.html, canvasTheme))); };
             container.appendChild(card);
         });
     }
@@ -1106,6 +1577,40 @@
         const hint = $('emptyCanvasHint');
         if (hint) hint.classList.toggle('hidden', nodesList().length > 0);
     }
+    /* Library blocks have a dark and a light version. Only blocks you have not edited are ever swapped. */
+    function blockHtml(html, theme) {
+        const d = document.createElement('template'); d.innerHTML = html;
+        if (theme === 'light') d.content.querySelectorAll('*').forEach(el => {
+            const solid = el.closest('[class*="bg-blue-600"], [class~="bg-blue-500"]');
+            const map = { 'bg-slate-900': 'bg-white', 'bg-slate-900/80': 'bg-white', 'bg-slate-900/90': 'bg-white', 'bg-slate-800': 'bg-slate-100', 'border-slate-800': 'border-slate-200',
+                          'text-slate-400': 'text-slate-600', 'text-slate-200': 'text-slate-800', 'text-blue-400': 'text-blue-700', 'text-emerald-400': 'text-emerald-600' };
+            if (!solid) map['text-white'] = 'text-slate-900';
+            [...el.classList].forEach(c => { if (map[c]) el.classList.replace(c, map[c]); });
+        });
+        return d.innerHTML;
+    }
+    function syncLibraryBlocks(theme) {
+        nodesList().forEach(n => {
+            const c = n.cloneNode(true); [...c.querySelectorAll('*')].forEach(stripHelpers);
+            const comp = COMPONENT_LIBRARY.find(k => c.innerHTML === blockHtml(k.html, theme === 'light' ? 'dark' : 'light'));
+            if (comp) { if (selectedTargetElement && n.contains(selectedTargetElement)) clearSelection(); n.innerHTML = blockHtml(comp.html, theme); }
+        });
+    }
+    function setCanvasTheme(theme, label) {
+        if (theme === canvasTheme) return;
+        withBatch(label, () => { applyTheme(theme); syncLibraryBlocks(theme); generateCodeOutput(); updateDomTree(); });
+    }
+    const uiTheme = () => document.documentElement.dataset.ui;
+    function paintToggles() {
+        document.querySelectorAll('.ui-toggle i').forEach(i => i.className = 'fa-solid ' + (uiTheme() === 'dark' ? 'fa-sun' : 'fa-moon'));
+    }
+    function toggleUiTheme() {
+        const next = uiTheme() === 'dark' ? 'light' : 'dark', root = document.documentElement;
+        root.classList.add('theming'); setTimeout(() => root.classList.remove('theming'), 400);
+        root.dataset.ui = next; try { localStorage.setItem('flickui_theme', next); } catch (e) {}
+        paintToggles(); endInlineEdit(); setCanvasTheme(next, next === 'dark' ? 'Dark mode' : 'Light mode'); scheduleOverlay();
+    }
+
     function addComponentToCanvas(htmlContent, opts = {}) {
         const wrapper = document.createElement('div');
         wrapper.className = opts.wrapperClass || 'canvas-node relative my-1';
@@ -1238,9 +1743,10 @@
         afterChange('Change ' + prop);
     }
     function applyGradientPreset(preset) {
-        const el = selectedTargetElement; if (!el || preset === 'none') return;
+        const el = selectedTargetElement; if (!el) return;
         const keep = userClasses(el).filter(c => !/^(bg-gradient-to-\w+|from-\S+|via-\S+|to-\S+)$/.test(c));
-        setUserClasses(el, [...keep, ...preset.split(' ')]);
+        setUserClasses(el, preset === 'none' ? keep : [...keep, ...preset.split(' ')]);
+        el.style.backgroundImage = ''; cleanStyleAttr(el);
         $('propClasses').value = userClasses(el).join(' ');
         afterChange('Apply gradient');
     }
@@ -1326,7 +1832,7 @@
         withBatch('Load sample SaaS', () => {
             clearCanvasInternal();
             if (type === 'saas') ['navbar-dev', 'hero-glass', 'card-stat'].forEach(id =>
-                addComponentToCanvas(COMPONENT_LIBRARY.find(c => c.id === id).html, { select: false }));
+                addComponentToCanvas(blockHtml(COMPONENT_LIBRARY.find(c => c.id === id).html, canvasTheme), { select: false }));
             clearSelection(); generateCodeOutput(); updateDomTree();
         });
     }
@@ -1339,10 +1845,10 @@
             const target = node.firstElementChild || node;
             const sel = node === selectedWrapperNode;
             const row = document.createElement('div');
-            row.className = `p-2 rounded-lg border flex items-center justify-between cursor-pointer text-xs font-mono-code transition ${sel ? 'bg-indigo-600/20 border-indigo-500/40 text-indigo-300' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'}`;
+            row.className = `p-2 rounded-lg border flex items-center justify-between cursor-pointer text-xs font-mono-code transition ${sel ? 'bg-blue-600/20 border-blue-500/40 text-blue-300' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'}`;
             const txt = isIcon(target) ? (target.className.match(/fa-[\w-]+/g) || []).filter(c => !/^fa-(solid|brands|regular)$/.test(c))[0] || 'icon'
                                        : (target.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 22);
-            row.innerHTML = `<div class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-code text-[10px] text-indigo-400"></i><span class="truncate"></span></div><i class="fa-solid fa-chevron-right text-[10px]"></i>`;
+            row.innerHTML = `<div class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-code text-[10px] text-blue-400"></i><span class="truncate"></span></div><i class="fa-solid fa-chevron-right text-[10px]"></i>`;
             row.querySelector('span').textContent = `${target.tagName.toLowerCase()} #${idx + 1}${txt ? ' · ' + txt : ''}`;
             row.onclick = () => { selectCanvasElement(target, node); target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }); };
             container.appendChild(row);
@@ -1613,7 +2119,7 @@
         $('theme-icon').className = theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun text-amber-400';
         $('theme-text').textContent = theme === 'dark' ? 'Dark Canvas' : 'Light Canvas';
     }
-    function toggleCanvasTheme() { applyTheme(canvasTheme === 'dark' ? 'light' : 'dark'); commit('Toggle canvas theme'); }
+    function toggleCanvasTheme() { setCanvasTheme(canvasTheme === 'dark' ? 'light' : 'dark', 'Toggle canvas theme'); }
 
     function applyZoomLayout() {
         canvas.style.flexShrink = '0';
@@ -1636,13 +2142,13 @@
         snapOn = !snapOn;
         const b = $('btnSnap');
         b.innerHTML = `<i class="fa-solid fa-border-all"></i> Snap: ${snapOn ? 'on' : 'off'}`;
-        b.className = 'border px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 ' + (snapOn ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/40' : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border-slate-800');
+        b.className = 'border px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 ' + (snapOn ? 'bg-blue-600/20 text-blue-300 border-blue-500/40' : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border-slate-800');
     }
     function toggleFocusMode() {
         focusMode = !focusMode;
         $('leftPanel').style.display = focusMode ? 'none' : '';
         $('rightPanel').style.display = focusMode ? 'none' : '';
-        $('focusIcon').className = focusMode ? 'fa-solid fa-compress text-indigo-400' : 'fa-solid fa-expand text-indigo-400';
+        $('focusIcon').className = focusMode ? 'fa-solid fa-compress text-blue-400' : 'fa-solid fa-expand text-blue-400';
         $('focusText').textContent = focusMode ? 'Exit focus' : 'Focus';
         setTimeout(() => { applyZoomLayout(); scheduleOverlay(); }, 30);
     }
@@ -1659,7 +2165,7 @@
     function switchLeftTab(tab) {
         ['components', 'icons', 'shapes', 'images', 'grid', 'layers', 'dom'].forEach(t => {
             const btn = $(`left-tab-${t}`), panel = $(`panel-${t}`);
-            if (t === tab) { btn.className = 'flex-1 py-2 text-indigo-400 border-b-2 border-indigo-500 font-semibold transition flex items-center justify-center gap-1'; panel.classList.remove('hidden'); }
+            if (t === tab) { btn.className = 'flex-1 py-2 text-blue-400 border-b-2 border-blue-500 font-semibold transition flex items-center justify-center gap-1'; panel.classList.remove('hidden'); }
             else { btn.className = 'flex-1 py-2 text-slate-400 hover:text-slate-200 border-b-2 border-transparent transition flex items-center justify-center gap-1'; panel.classList.add('hidden'); }
         });
     }
@@ -1667,7 +2173,7 @@
         activeCategory = cat;
         document.querySelectorAll('.cat-btn').forEach(btn => {
             const on = btn.textContent.trim().toLowerCase() === cat.toLowerCase() || (cat === 'all' && btn.textContent.trim() === 'All') || (cat === 'Navigation' && btn.textContent.trim() === 'Nav');
-            btn.className = on ? 'cat-btn px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-medium shrink-0'
+            btn.className = on ? 'cat-btn px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-medium shrink-0'
                                : 'cat-btn px-2.5 py-0.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 shrink-0';
         });
         renderComponentList();
@@ -1694,7 +2200,7 @@
     codeBox.addEventListener('mouseenter', () => { codeHover = true; });
     codeBox.addEventListener('mouseleave', () => { codeHover = false; });
 
-    /* split a line into words / whitespace / delimiters (a class like "p-4" or "text-indigo-400" is ONE word) */
+    /* split a line into words / whitespace / delimiters (a class like "p-4" or "text-blue-400" is ONE word) */
     const tokenize = str => str.match(/\s+|[^\s<>="'`;,(){}]+|[<>="'`;,(){}]/g) || [];
 
     /* word-level diff of one line -> DOM nodes with the changed words wrapped in <span class="cw"> */
@@ -1859,7 +2365,7 @@
     function switchFramework(fw) {
         activeFramework = fw;
         ['html', 'react', 'vue', 'tokens'].forEach(item => {
-            $(`fw-${item}`).className = item === fw ? 'px-2.5 py-1 font-medium rounded-lg bg-indigo-600 text-white transition' : 'px-2.5 py-1 font-medium rounded-lg text-slate-400 hover:text-white transition';
+            $(`fw-${item}`).className = item === fw ? 'px-2.5 py-1 font-medium rounded-lg bg-blue-600 text-white transition' : 'px-2.5 py-1 font-medium rounded-lg text-slate-400 hover:text-white transition';
         });
         generateCodeOutput();
     }
@@ -1872,7 +2378,7 @@
         const ext = { html: 'html', react: 'jsx', vue: 'vue', tokens: 'json' }[activeFramework];
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([fullCode], { type: 'text/plain' }));
-        a.download = `uicraft-design.${ext}`; a.click();
+        a.download = `flickui-design.${ext}`; a.click();
     }
     function showToast(msg, warn) {
         const t = $('toastNotif');
@@ -1899,7 +2405,7 @@
 
     /* ---------- SHAPES ---------- */
     const POS = 'position:absolute;left:0;top:0;';
-    const BOX = 'display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:14px;background-color:#6366f1;';
+    const BOX = 'display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:14px;background-color:#3b82f6;';
     const CP = p => `clip-path:polygon(${p});`;
     const SHAPES = [
         ['rectangle', 'Rectangle', '', 'width:160px;height:100px;'],
@@ -1914,8 +2420,8 @@
         ['star', 'Star', '', 'width:120px;height:120px;' + CP('50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%')],
         ['plus', 'Plus', '', 'width:110px;height:110px;' + CP('35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%')],
         ['parallelogram', 'Parallelogram', '', 'width:160px;height:90px;' + CP('25% 0,100% 0,75% 100%,0 100%')],
-        ['line', 'Line', '', 'width:200px;height:4px;border-radius:2px;background-color:#6366f1;', true],
-        ['vline', 'Vertical line', '', 'width:4px;height:140px;border-radius:2px;background-color:#6366f1;', true]
+        ['line', 'Line', '', 'width:200px;height:4px;border-radius:2px;background-color:#3b82f6;', true],
+        ['vline', 'Vertical line', '', 'width:4px;height:140px;border-radius:2px;background-color:#3b82f6;', true]
     ];
     const ARROWS = [
         ['arrow-right', 'Arrow →', 200, 40, 'M0 14h160V0l40 20-40 20V26H0z'],
@@ -1928,13 +2434,13 @@
         const s = SHAPES.find(x => x[0] === id);
         if (s) return `<div data-ux-shape="${s[0]}" class="${s[2]}" style="${POS}${s[4] ? '' : BOX}${s[3]}"></div>`;
         const a = ARROWS.find(x => x[0] === id);
-        return `<div data-ux-shape="${a[0]}" data-ux-svg="1" style="${POS}width:${a[2]}px;height:${a[3]}px;color:#6366f1"><svg viewBox="0 0 ${a[2]} ${a[3]}" width="100%" height="100%" preserveAspectRatio="none" fill="currentColor" style="display:block;pointer-events:none"><path d="${a[4]}"/></svg></div>`;
+        return `<div data-ux-shape="${a[0]}" data-ux-svg="1" style="${POS}width:${a[2]}px;height:${a[3]}px;color:#3b82f6"><svg viewBox="0 0 ${a[2]} ${a[3]}" width="100%" height="100%" preserveAspectRatio="none" fill="currentColor" style="display:block;pointer-events:none"><path d="${a[4]}"/></svg></div>`;
     }
     function buildShapePanel() {
         const box = $('shapeGrid');
         [...SHAPES.map(s => [s[0], s[1]]), ...ARROWS.map(a => [a[0], a[1]])].forEach(([id, name]) => {
             const b = document.createElement('button'); b.className = 'shp-btn'; b.title = 'Add ' + name;
-            b.innerHTML = `<span class="pv" style="color:#818cf8">${shapeHtml(id).replace('#6366f1', '#818cf8')}</span><span>${name}</span>`;
+            b.innerHTML = `<span class="pv" style="color:#60a5fa">${shapeHtml(id).replace('#3b82f6', '#60a5fa')}</span><span>${name}</span>`;
             b.onclick = () => { placeFloating(shapeHtml(id), 'Add ' + name); showToast(name + ' added'); };
             box.appendChild(b);
         });
@@ -2061,7 +2567,7 @@
         const op = el ? Math.round((el.style.opacity === '' ? 1 : parseFloat(el.style.opacity)) * 100) : 100;
         $('propOpacity').value = op; $('imgOpacity').value = op;
         $('propOpacityV').textContent = $('imgOpacityV').textContent = op + '%';
-        if (el) { $('propBorderW').value = parseFloat(el.style.borderWidth) || 0; $('propBorderC').value = el.dataset.uxBc || toHex(el.style.borderColor) || '#94a3b8'; }
+        if (el) { $('propBorderW').value = parseFloat(el.style.borderWidth) || 0; $('propBorderC').value = el.dataset.uxBc || toHex(el.style.borderColor) || '#9198a1'; }
         const img = !!el && el.tagName === 'IMG';
         $('imgCtl').classList.toggle('opacity-50', !img); $('imgCtl').classList.toggle('pointer-events-none', !img);
         const m = img && (el.style.clipPath || '').match(/inset\(([\d.]+)%\s+([\d.]+)%\s+([\d.]+)%\s+([\d.]+)%\)/);
@@ -2070,7 +2576,7 @@
     }
 
     /* ---------- GRID (per selected element, part of the exported code) ---------- */
-    const GRID = { type: 'none', size: 24, cols: 12, gutter: 24, margin: 24, color: '#6366f1', opacity: 30, front: false, snap: false };
+    const GRID = { type: 'none', size: 24, cols: 12, gutter: 24, margin: 24, color: '#3b82f6', opacity: 30, front: false, snap: false };
     const GRID_TYPES = [['none', 'No grid'], ['dots', 'Dot grid'], ['squares', 'Square grid'], ['rows', 'Baseline rows'], ['cols12', '12-col Bootstrap', 12, 24, 24], ['cols16', '16-col 960', 16, 20, 40], ['cols8', '8-col Tablet', 8, 16, 24], ['cols4', '4-col Mobile', 4, 16, 16], ['colsrows', '12-col + baseline', 12, 24, 24], ['sidebar', 'Sidebar layout'], ['holy', 'Header·Side·Footer'], ['split', 'Hero split'], ['thirds', 'Rule of thirds'], ['golden', 'Golden ratio'], ['center', 'Center & margins'], ['iso', 'Isometric']];
     const rgba = (h, a) => { const n = parseInt(h.slice(1), 16), r3 = v => Math.round(v * 1000) / 1000; return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${r3(a)})`; };
     function buildGrid(box, g, mini) {
@@ -2128,9 +2634,9 @@
         const box = $('gridTypes');
         GRID_TYPES.forEach(([id, name, cols, gut, mar]) => {
             const b = document.createElement('button'); b.className = 'shp-btn'; b.dataset.g = id; b.title = name;
-            const pv = document.createElement('div'); pv.style.cssText = 'position:relative;width:100%;height:42px;border-radius:6px;background:#020617;overflow:hidden';
-            buildGrid(pv, { type: id, size: 7, cols: cols ? Math.min(cols, 12) : 12, gutter: 2, margin: 4, color: '#818cf8', opacity: 80 }, true);
-            if (id === 'none') pv.innerHTML = '<i class="fa-solid fa-ban" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#475569"></i>';
+            const pv = document.createElement('div'); pv.style.cssText = 'position:relative;width:100%;height:42px;border-radius:6px;background:rgb(var(--s950));overflow:hidden';
+            buildGrid(pv, { type: id, size: 7, cols: cols ? Math.min(cols, 12) : 12, gutter: 2, margin: 4, color: '#60a5fa', opacity: 80 }, true);
+            if (id === 'none') pv.innerHTML = '<i class="fa-solid fa-ban" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#52525b"></i>';
             b.appendChild(pv); b.insertAdjacentHTML('beforeend', `<span>${name}</span>`);
             b.onclick = () => {
                 const h = gridHost(selectedTargetElement);
@@ -2164,9 +2670,9 @@
         $('gSizeV').textContent = GRID.size + 'px';
         const tag = h ? h.tagName.toLowerCase() + (h.classList.contains('canvas-node') ? ' (block)' : '') : '';
         $('gridTarget').innerHTML = h
-            ? `<i class="fa-solid fa-crosshairs text-indigo-400"></i><span>Grid area: <b class="text-slate-200 font-mono-code">&lt;${tag}&gt;</b>${o ? ' · <span class="text-emerald-400">grid on</span>' : ' · no grid yet'}</span>`
+            ? `<i class="fa-solid fa-crosshairs text-blue-400"></i><span>Grid area: <b class="text-slate-200 font-mono-code">&lt;${tag}&gt;</b>${o ? ' · <span class="text-emerald-400">grid on</span>' : ' · no grid yet'}</span>`
             : `<i class="fa-solid fa-hand-pointer text-amber-400"></i><span>Select an element on the canvas, then pick a grid. It is applied to that area only.</span>`;
-        document.querySelectorAll('#gridTypes [data-g]').forEach(b => { b.style.borderColor = b.dataset.g === GRID.type ? '#6366f1' : ''; b.style.opacity = h ? '' : '.55'; });
+        document.querySelectorAll('#gridTypes [data-g]').forEach(b => { b.style.borderColor = b.dataset.g === GRID.type ? '#3b82f6' : ''; b.style.opacity = h ? '' : '.55'; });
     }
     const renderGrid = syncGridPanel;
     const snapStep = () => (GRID.snap && GRID.type !== 'none') ? GRID.size : 8;
@@ -2200,7 +2706,7 @@
         box.innerHTML = '';
         list.forEach((el, idx) => {
             const row = document.createElement('div');
-            row.className = 'p-1.5 rounded-lg border flex items-center gap-1 cursor-pointer text-[11px] font-mono-code ' + (el === cur ? 'bg-indigo-600/20 border-indigo-500/40 text-indigo-300' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200');
+            row.className = 'p-1.5 rounded-lg border flex items-center gap-1 cursor-pointer text-[11px] font-mono-code ' + (el === cur ? 'bg-blue-600/20 border-blue-500/40 text-blue-300' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200');
             row.innerHTML = '<span class="text-[9px] text-slate-600 w-5">#' + (list.length - idx) + '</span><span class="truncate flex-1"></span>';
             row.querySelector('.truncate').textContent = layerLabel(el);
             const pick = () => selectCanvasElement(el, el.closest('.canvas-node'));
@@ -2225,6 +2731,7 @@
         return false;
     }
     document.addEventListener('keydown', e => {
+        if (!document.body.classList.contains('in-editor')) return;
         const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
         const modalOpen = !$('stackModal').classList.contains('hidden');
         if (modalOpen) { if (e.key === 'Escape') closeStackModal(); return; }
@@ -2318,11 +2825,11 @@
     }
     const wrapClass = (th, vp) => 'relative flex flex-col gap-4 p-6 min-h-[550px] w-full mx-auto ' +
         (vp === 'mobile' ? 'max-w-[375px] ' : vp === 'tablet' ? 'max-w-3xl ' : '') + (th === 'light' ? 'bg-white text-slate-900' : 'bg-slate-900 text-slate-100');
-    const TW_CFG = "tailwind.config = { theme: { extend: { colors: { slate: { 850: '#0f172a', 925: '#090d16', 950: '#030712' } }, boxShadow: { 'glow-indigo': '0 0 20px -3px rgba(99,102,241,.35)', 'glow-cyan': '0 0 20px -3px rgba(6,182,212,.35)' } } } }";
+    const TW_CFG = "tailwind.config = { theme: { extend: { colors: { slate: { 50: '#f0f6fc', 100: '#e6edf3', 200: '#d1d9e0', 300: '#b1bac4', 400: '#9198a1', 500: '#7d8590', 600: '#545d68', 700: '#3d444d', 800: '#30363d', 850: '#21262d', 900: '#161b22', 925: '#11161d', 950: '#0d1117' }, blue: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a', 950: '#172554' }, teal: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a', 950: '#172554' }, emerald: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a', 950: '#172554' } }, boxShadow: { 'glow-indigo': '0 0 20px -3px rgba(59,130,246,.35)', 'glow-cyan': '0 0 20px -3px rgba(59,130,246,.35)' } } } }";
     const BASE_CSS = "body{margin:0;font-family:'Plus Jakarta Sans',sans-serif}\n.font-mono-code{font-family:'JetBrains Mono',monospace}";
     function htmlDoc(body, o = {}) {
         const th = o.theme || canvasTheme, vp = o.vp || viewport;
-        const head = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>${(o.title || 'UICraft design').replace(/[<>&]/g, '')}</title>\n<script src="https://cdn.tailwindcss.com"><\/script>\n` +
+        const head = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>${(o.title || 'FlickUI design').replace(/[<>&]/g, '')}</title>\n<script src="https://cdn.tailwindcss.com"><\/script>\n` +
             (o.ext ? `<script src="js/tw-config.js"><\/script>\n` : `<script>${TW_CFG}<\/script>\n`) +
             `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\n<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">\n` +
             (o.ext ? `<link rel="stylesheet" href="css/styles.css">\n` : `<style>\n${BASE_CSS}\n</style>\n`) + `</head>\n<body class="${th === 'light' ? 'bg-slate-100' : 'bg-slate-950'}">\n`;
@@ -2360,59 +2867,24 @@
         return [...t.content.childNodes].map(c => walk(c, '      ')).filter(Boolean).join('\n');
     }
     function convertToReact(html) {
-        return `// Needs Tailwind CSS v3 (add the colours/shadows from the config comment below to tailwind.config.js)\n// slate 850/925/950 + boxShadow glow-indigo / glow-cyan, plus Font Awesome 6 and the Google fonts.\nimport React from 'react';\n\nexport default function Page() {\n  return (\n    <div className="${wrapClass(canvasTheme, viewport)}">\n${toJsx(html)}\n    </div>\n  );\n}`;
+        return `// Needs Tailwind CSS v3 (add the colours/shadows from the config comment below to tailwind.config.js)\n// Copy the slate and blue colour overrides from the exported HTML (tailwind.config), plus boxShadow glow-indigo / glow-cyan, plus Font Awesome 6 and the Google fonts.\nimport React from 'react';\n\nexport default function Page() {\n  return (\n    <div className="${wrapClass(canvasTheme, viewport)}">\n${toJsx(html)}\n    </div>\n  );\n}`;
     }
     function convertToVue(html) {
         const body = html.replace(/\{\{/g, "{{ '{{' }}").split('\n').map(l => '    ' + l).join('\n');
         return `<template>\n  <div class="${wrapClass(canvasTheme, viewport)}">\n${body}\n  </div>\n</template>\n\n<script setup>\n// Vue 3 Composition API. Requires Tailwind CSS v3 + Font Awesome 6 (see index.html for the config).\n<\/script>`;
     }
 
-    /* ---------- AUTH ---------- */
-    let USER = null, AUTH_MODE = 'in';
-    async function sha(s) {
-        try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-        catch (e) { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return 'f' + h; }
+    /* ---------- STORAGE OWNER (no sign-in; earlier per-account projects are carried over once) ---------- */
+    const USER = 'local';
+    function adoptOldProjects() {
+        if (LS('uic_migrated', false)) return;
+        const all = LS('uic_proj_local', []);
+        Object.keys(LS('uic_users', {})).forEach(email =>
+            LS('uic_proj_' + email, []).forEach(p => { if (!all.some(x => x.id === p.id)) all.push(p); }));
+        if (LSset('uic_proj_local', all)) LSset('uic_migrated', true);
     }
-    function showAuth() { $('authScreen').classList.remove('hidden'); authMode(AUTH_MODE); }
-    function authMode(m) {
-        AUTH_MODE = m; const up = m === 'up';
-        $('aTitle').textContent = up ? 'Create your account' : 'Welcome back';
-        $('aPass2Wrap').classList.toggle('hidden', !up);
-        $('aSubmit').textContent = up ? 'Sign up' : 'Sign in';
-        $('aSwitch').innerHTML = up ? 'Already have an account? <b class="text-indigo-400">Sign in</b>' : 'New here? <b class="text-indigo-400">Create an account</b>';
-        $('aErr').textContent = '';
-    }
-    async function authSubmit() {
-        const email = $('aEmail').value.trim().toLowerCase(), pw = $('aPass').value, err = m => { $('aErr').textContent = m; };
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('Enter a valid email address.');
-        if (pw.length < 8) return err('Password must be at least 8 characters.');
-        const users = LS('uic_users', {});
-        if (AUTH_MODE === 'up') {
-            if ($('aPass2').value !== pw) return err('Passwords do not match.');
-            if (users[email]) return err('An account with this email already exists. Sign in instead.');
-            users[email] = { hash: await sha(email + ':' + pw), provider: 'password', created: Date.now() };
-            if (!LSset('uic_users', users)) return err('Could not save account (browser storage unavailable).');
-        } else {
-            const u = users[email];
-            if (!u) return err('No account found for this email. Create one first.');
-            if (u.provider !== 'password') return err('This account uses ' + u.provider + ' sign-in. Use that button.');
-            if (u.hash !== await sha(email + ':' + pw)) return err('Incorrect password.');
-        }
-        LSset('uic_session', email); enterApp(email);
-    }
-    function oauth(provider) {      // demo provider sign-in: real Google/GitHub OAuth needs client keys + a server
-        const email = (prompt(`Demo ${provider} sign-in.\nEnter the ${provider} account email:`) || '').trim().toLowerCase();
-        if (!email) return;
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('aErr').textContent = 'Enter a valid email address.'; return; }
-        const users = LS('uic_users', {});
-        if (users[email] && users[email].provider === 'password') { $('aErr').textContent = 'This email is registered with a password. Sign in with it.'; return; }
-        users[email] = users[email] || { provider, created: Date.now() }; LSset('uic_users', users);
-        LSset('uic_session', email); enterApp(email);
-    }
-    function logout() { saveProject(true); localStorage.removeItem('uic_session'); USER = null; PROJECT = null; $('histDrawer').classList.add('hidden'); $('aPass').value = ''; showAuth(); }
-    function initAuth() { const s = LS('uic_session', null); if (s && LS('uic_users', {})[s]) enterApp(s); else showAuth(); }
-    function enterApp(email) {
-        USER = email; $('authScreen').classList.add('hidden'); $('userChip').textContent = email;
+    function openLatest() {
+        adoptOldProjects();
         const list = projects().sort((a, b) => b.updated - a.updated);
         if (list.length) openProject(list[0]); else newProject(true);
     }
@@ -2450,7 +2922,7 @@
     function newProject(sample) {
         endInlineEdit(); if (PROJECT) saveProject(true);
         const t = Date.now();
-        PROJECT = { id: 'p' + t, name: 'Untitled website ' + (projects().length + 1), updated: t, pages: [{ id: 'pg' + t, name: 'Page 1', html: '', theme: 'dark', viewport: 'desktop' }] };
+        PROJECT = { id: 'p' + t, name: 'Untitled website ' + (projects().length + 1), updated: t, pages: [{ id: 'pg' + t, name: 'Page 1', html: '', theme: uiTheme(), viewport: 'desktop' }] };
         PAGES = PROJECT.pages; CUR = PAGES[0].id; $('projName').textContent = PROJECT.name;
         loadPage(PAGES[0]); if (sample) { loadPreset('saas'); resetHistory(); }
         saveProject(true); if (!sample) showToast('New website created');
@@ -2463,7 +2935,7 @@
         if (!list.length) box.innerHTML = '<p class="text-[11px] text-slate-500 p-2">No saved websites yet.</p>';
         list.forEach(p => {
             const row = document.createElement('div');
-            row.className = 'group flex items-center gap-1 p-2 rounded-lg cursor-pointer border text-xs ' + (PROJECT && p.id === PROJECT.id ? 'bg-indigo-600/20 border-indigo-500/40 text-indigo-200' : 'border-transparent text-slate-300 hover:bg-slate-800');
+            row.className = 'group flex items-center gap-1 p-2 rounded-lg cursor-pointer border text-xs ' + (PROJECT && p.id === PROJECT.id ? 'bg-blue-600/20 border-blue-500/40 text-blue-200' : 'border-transparent text-slate-300 hover:bg-slate-800');
             row.innerHTML = '<div class="flex-1 min-w-0"><div class="truncate font-medium"></div><div class="text-[10px] text-slate-500"></div></div><button class="fb" title="Delete"><i class="fa-solid fa-trash"></i></button>';
             row.querySelector('.truncate').textContent = p.name;
             row.querySelector('.text-slate-500').textContent = new Date(p.updated).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) + ' · ' + p.pages.length + ' page' + (p.pages.length > 1 ? 's' : '');
@@ -2481,7 +2953,7 @@
         const box = $('pageTabs'); if (!box) return; box.innerHTML = '';
         PAGES.forEach(p => {
             const on = p.id === CUR, b = document.createElement('div');
-            b.className = 'flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-lg border text-[11px] cursor-pointer shrink-0 ' + (on ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-200' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white');
+            b.className = 'flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-lg border text-[11px] cursor-pointer shrink-0 ' + (on ? 'bg-blue-600/20 border-blue-500/50 text-blue-200' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white');
             b.innerHTML = '<span class="max-w-[110px] truncate"></span>';
             b.firstChild.textContent = p.name; b.title = 'Click = open · double-click = rename';
             b.onclick = () => switchPage(p.id); b.ondblclick = () => renamePage(p.id);
@@ -2529,15 +3001,13 @@
         z.file('css/styles.css', BASE_CSS + '\n');
         z.file('js/tw-config.js', TW_CFG + '\n');
         z.file('js/main.js', "document.querySelectorAll('a[href=\"#\"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));\n");
-        z.file('README.md', `# ${PROJECT ? PROJECT.name : 'UICraft project'}\n\nOpen index.html in a browser. Pages: ${PAGES.map(p => p.name).join(', ')}.\nTailwind, Font Awesome and Google Fonts load from CDNs (internet needed).\n`);
+        z.file('README.md', `# ${PROJECT ? PROJECT.name : 'FlickUI project'}\n\nOpen index.html in a browser. Pages: ${PAGES.map(p => p.name).join(', ')}.\nTailwind, Font Awesome and Google Fonts load from CDNs (internet needed).\n`);
         const a = document.createElement('a'); a.href = URL.createObjectURL(await z.generateAsync({ type: 'blob' }));
-        a.download = ((PROJECT && PROJECT.name) || 'uicraft-project').replace(/[^\w-]+/g, '-') + '.zip'; a.click();
+        a.download = ((PROJECT && PROJECT.name) || 'flickui-project').replace(/[^\w-]+/g, '-') + '.zip'; a.click();
         showToast('Project ZIP downloaded');
     }
     window.addEventListener('beforeunload', () => { try { saveProject(true); } catch (e) {} });
-    document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveProject(false); } });
-    $('aPass').addEventListener('keydown', e => { if (e.key === 'Enter') authSubmit(); });
-    $('aPass2').addEventListener('keydown', e => { if (e.key === 'Enter') authSubmit(); });
+    document.addEventListener('keydown', e => { if (document.body.classList.contains('in-editor') && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveProject(false); } });
 
     /* =====================================================================
        INIT
@@ -2553,9 +3023,327 @@
             new ResizeObserver(scheduleOverlay).observe(wrapperEl);
         }
         scheduleOverlay();
-        initAuth();
+        openLatest();
+        document.querySelectorAll('.ui-toggle').forEach(b => b.addEventListener('click', toggleUiTheme));
+        paintToggles();
+        // first visit with themes: bring the open page's canvas into the chosen mode (Undo reverses it)
+        let chosen = null; try { chosen = localStorage.getItem('flickui_theme'); } catch (e) {}
+        if (!chosen) { setCanvasTheme(uiTheme(), 'Light mode'); try { localStorage.setItem('flickui_theme', uiTheme()); } catch (e) {} }
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    </script>
+
+    <script>
+    /* =====================================================================
+       FLICKUI LANDING: routing, transitions, content, effects, cursor
+       ===================================================================== */
+    (() => {
+    const q = (s, r = document) => r.querySelector(s), qa = (s, r = document) => [...r.querySelectorAll(s)];
+    const land = q('#landing'), app = q('#app'), body = document.body;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const COL = ['#2563eb', '#0d9488', '#d97706', '#059669', '#e11d48'];
+
+    /* ---------- routing: #editor opens the editor, anything else the landing page ---------- */
+    let busy = false, last = { x: innerWidth / 2, y: innerHeight / 2 };
+    function show(editor) {
+        body.classList.toggle('in-editor', editor);
+        app.inert = !editor; land.inert = editor;
+        if (editor) requestAnimationFrame(() => { applyZoomLayout(); scheduleOverlay(); });
+        else { endInlineEdit(); saveProject(true); startWave(); }
+    }
+    function travel(editor) {
+        if (busy || editor === body.classList.contains('in-editor')) return;
+        if (calm) return show(editor);
+        busy = true;
+        const out = editor ? 'leaving-home' : 'leaving-editor', into = editor ? 'entering-editor' : 'entering-home';
+        body.classList.add(out);
+        setTimeout(() => { show(editor); body.classList.remove(out); body.classList.add(into); }, editor ? 280 : 200);
+        setTimeout(() => {
+            body.classList.remove(into); busy = false; scheduleOverlay();
+            const want = location.hash === '#editor'; if (want !== body.classList.contains('in-editor')) travel(want);
+        }, 1050);
+    }
+    addEventListener('hashchange', () => travel(location.hash === '#editor'));
+    qa('[data-start]').forEach(b => b.addEventListener('click', () => { location.hash = 'editor'; }));
+    q('#btnHome').addEventListener('click', () => { location.hash = 'home'; });
+    qa('[data-go]').forEach(a => a.addEventListener('click', () => q('#' + a.dataset.go, land).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })));
+
+    /* ---------- hero headline: letter by letter ---------- */
+    let n = 0;
+    (function split(node) {
+        [...node.childNodes].forEach(c => {
+            if (c.nodeType === 1) return split(c);
+            if (c.nodeType !== 3) return;
+            const frag = document.createDocumentFragment();
+            c.nodeValue.split(/(\s+)/).filter(Boolean).forEach(word => {
+                if (/^\s+$/.test(word)) return frag.append(' ');
+                const w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.setAttribute('aria-hidden', 'true');
+                [...word].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.animationDelay = (n++ * 45) + 'ms'; w.append(s); });
+                frag.append(w);
+            });
+            c.replaceWith(frag);
+        });
+    })(q('#title'));
+
+    const words = ['HTML', 'React', 'Vue 3', 'Tokens']; let wi = 0;
+    setInterval(() => {
+        const r = q('#rot'); r.className = 'mono out';
+        setTimeout(() => { r.textContent = words[wi = (wi + 1) % words.length]; r.className = 'mono in'; }, 280);
+    }, 2200);
+
+    /* ---------- wave grid (first view only) ---------- */
+    const cv = q('#wave'), ctx = cv.getContext('2d');
+    let raf = 0, mx = -999, my = -999;
+    q('#hero').addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    q('#hero').addEventListener('pointerleave', () => { mx = my = -999; });
+    function drawWave(t) {                     // 3D mesh: rows roll toward the viewer and swell like water
+        raf = 0;
+        const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+        if (!W || body.classList.contains('in-editor')) return;
+        if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d);
+        if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
+        ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H);
+        const f = Math.max(W, 800) * .5, horizon = H * .26, drop = H * .8;
+        const STEP = .5, ROWS = 24, COLS = 17, XS = .42, roll = (t / 2600) % STEP;
+        const grad = ctx.createLinearGradient(0, 0, W, 0);
+        grad.addColorStop(0, '#b540b0'); grad.addColorStop(.42, '#e94f80'); grad.addColorStop(1, '#46a0a4');
+        const pt = (c, r) => {
+            const z = 1 + r * STEP - roll, x = c * XS, wz = z + t / 2600;
+            const swell = Math.sin(x * 1.7 + t / 900) * .5 + Math.sin(wz * 1.9 + x * .6) * .5;
+            const sx = W / 2 + x * f / z;
+            let sy = horizon + (drop - swell * f * .09) / z;
+            sy -= Math.max(0, 1 - Math.hypot(sx - mx, sy - my) / 180) * 34;
+            return [sx, sy];
+        };
+        const P = [];
+        for (let r = 0; r <= ROWS; r++) { P[r] = []; for (let c = -COLS; c <= COLS; c++) P[r].push(pt(c, r)); }
+        ctx.strokeStyle = ctx.fillStyle = grad; ctx.lineWidth = 1.2;
+        for (let r = ROWS; r >= 0; r--) {
+            const fade = 1 - r / (ROWS + 1);
+            ctx.globalAlpha = .08 + fade * .34;
+            ctx.beginPath();
+            P[r].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+            if (r < ROWS) P[r].forEach(([x, y], i) => { ctx.moveTo(x, y); ctx.lineTo(...P[r + 1][i]); });
+            ctx.stroke();
+            ctx.globalAlpha = .2 + fade * .55;
+            P[r].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, .6 + fade * fade * 2.6, 0, 6.3); ctx.fill(); });
+        }
+        ctx.globalAlpha = 1;
+        if (!calm && land.scrollTop < H) raf = requestAnimationFrame(drawWave);
+    }
+    function startWave() { if (!raf) raf = requestAnimationFrame(drawWave); }
+
+    /* ---------- 3D tilt ---------- */
+    const stage = q('#stage3d'), mock = q('#mock');
+    stage.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        mock.style.transform = `rotateX(${(.5 - (e.clientY - r.top) / r.height) * 20}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 28}deg)`;
+    });
+    stage.addEventListener('pointerleave', () => { mock.style.transform = ''; });
+
+    const tools = ['Blocks', 'Icon library', 'Shapes', 'Images', 'Grids', 'Layers', 'Undo / Redo', 'Pages', 'ZIP export', 'React', 'Vue 3', 'Tokens'];
+    q('#marq').innerHTML = [...tools, ...tools].map((t, i) => `<span style="color:${COL[i % 5]}">&#9670; <span style="color:var(--ink)">${t}</span></span>`).join('');
+
+    /* ---------- workflow ---------- */
+    const STEPS = [
+        ['Add', 'Pick from the left sidebar or insert text.'],
+        ['Arrange', 'Move, resize, rotate, layer and align.'],
+        ['Style', 'Edit colours, type, spacing and shadows.'],
+        ['Read the code', 'Switch between HTML, React, Vue and tokens.'],
+        ['Save and ship', 'Keep projects, add pages, download a ZIP.']
+    ];
+    let cur = 0, auto = true;
+    STEPS.forEach(([t, d], i) => {
+        const b = document.createElement('button'); b.className = 'step' + (i ? '' : ' on'); b.style.setProperty('--c', COL[i]); b.dataset.fx = 'square';
+        b.innerHTML = `<b class="n">${i + 1}</b><span><h4>${t}</h4><p>${d}</p></span>`;
+        b.onclick = () => { auto = false; goStep(i); };
+        q('#steps').append(b);
+    });
+    function goStep(i) {
+        cur = i;
+        qa('.step', land).forEach((s, k) => s.classList.toggle('on', k === i));
+        qa('.scene', land).forEach((s, k) => s.classList.toggle('on', k === i));
+    }
+    setInterval(() => { const r = q('#screen').getBoundingClientRect(); if (auto && !body.classList.contains('in-editor') && r.top < innerHeight && r.bottom > 0) goStep((cur + 1) % STEPS.length); }, 3500);
+
+    /* ---------- playground ---------- */
+    const PG = ['#2563eb', '#0d9488', '#d97706', '#e11d48', '#0b1220']; let pgc = PG[0];
+    function pg() {
+        const r = q('#pgR').value, a = q('#pgA').value, w = q('#pgW').value;
+        q('#pgBox').style.cssText = `background:${pgc};border-radius:${r}px;transform:rotate(${a}deg);width:${w}px`;
+        q('#pgCode').textContent = `<div style="\n  width: ${w}px;\n  height: 110px;\n  background-color: ${pgc};\n  border-radius: ${r}px;\n  transform: rotate(${a}deg);\n">FlickUI</div>`;
+    }
+    PG.forEach((c, i) => {
+        const b = document.createElement('button'); b.className = 'sw' + (i ? '' : ' on'); b.style.background = c; b.title = c; b.dataset.fx = 'ring'; b.dataset.col = c;
+        b.onclick = () => { pgc = c; qa('.sw', land).forEach(s => s.classList.toggle('on', s === b)); pg(); };
+        q('#pgSw').append(b);
+    });
+    ['#pgR', '#pgA', '#pgW'].forEach(s => q(s).addEventListener('input', pg)); pg();
+
+    /* ---------- features ---------- */
+    const F = (i, t, d, h) => ({ i, t, d, h });
+    const FEATURES = {
+        'Build': [
+            F('fa-cubes', 'Blocks', 'Button, badge, input, metric card, hero and navbar.', 'Open Blocks and click a card. Use the search box or category chips to filter.'),
+            F('fa-icons', 'Icon library', 'Font Awesome glyphs with search.', 'Click for a floating icon or drag it onto the canvas. "Into selection" puts it inside an element.'),
+            F('fa-shapes', 'Shapes', 'Rectangles, circles, stars, lines and arrows.', 'Click to add. Double-click a shape to type inside it. Fill comes from Background Hex.'),
+            F('fa-image', 'Images', 'Upload, crop and fade pictures.', 'Upload or drop a file, then use the crop and transparency sliders in the Images tab.'),
+            F('fa-font', 'Text', 'Free text with 16 font choices.', 'Press + Text or double-click empty canvas. Double-click any text to edit it in place.')
+        ],
+        'Arrange': [
+            F('fa-up-down-left-right', 'Free transform', 'Move, resize, rotate and scale.', 'Drag the object, its handles or the top knob. Type exact values in the inspector.'),
+            F('fa-layer-group', 'Layers', 'Control what sits in front.', 'Use the Layers tab or Ctrl + [ and ]. Add Shift to jump to the back or front.'),
+            F('fa-border-none', 'Grids', 'Dot, column, thirds, golden ratio and more.', 'Select an element, open Grid and pick one. The grid applies to that element only.'),
+            F('fa-sitemap', 'Tree view', 'See every block on the page.', 'Open Tree and click a row to select that block.'),
+            F('fa-mobile-screen', 'Viewports', 'Desktop, tablet and mobile widths.', 'Switch in the header. Ctrl + mouse wheel zooms from 25% to 200%.')
+        ],
+        'Style': [
+            F('fa-sliders', 'Inspector', 'Classes, padding, radius, shadow and border.', 'Select an element and change values under the canvas.'),
+            F('fa-palette', 'Colour and gradient', 'Any hex colour plus calm presets.', 'Use the colour boxes or choose a Gradient Preset.'),
+            F('fa-bold', 'Format bar', 'Bold, italic, underline, size and alignment.', 'Works on the whole element, or only on the words you highlight while editing.'),
+            F('fa-moon', 'Canvas theme', 'Dark or light page background.', 'Toggle with the moon button. The export follows your choice.')
+        ],
+        'Ship': [
+            F('fa-code', 'Live code', 'HTML, React, Vue 3 and design tokens.', 'Choose a tab on the right, then Copy or Export. Changed words are highlighted.'),
+            F('fa-rotate-left', 'History', 'Up to 200 undo steps per page.', 'Ctrl + Z and Ctrl + Y, or open the history list to jump anywhere.'),
+            F('fa-file', 'Pages', 'Several pages in one project.', 'Use the tabs above the canvas to add, rename, duplicate or delete pages.'),
+            F('fa-clock-rotate-left', 'Saved websites', 'Autosave in your browser.', 'Open the clock button to switch between projects or start a new one.'),
+            F('fa-file-zipper', 'ZIP download', 'All pages with CSS, JS and pictures.', 'Press ZIP, unpack it and open index.html.')
+        ]
+    };
+    Object.keys(FEATURES).forEach((name, gi) => {
+        const b = document.createElement('button'); b.className = 'ftab'; b.textContent = name; b.dataset.fx = 'lines';
+        b.onclick = () => feature(name, gi);
+        q('#ftabs').append(b);
+    });
+    function feature(name, gi) {
+        qa('.ftab', land).forEach(t => t.classList.toggle('on', t.textContent === name));
+        const g = q('#fgrid'); g.innerHTML = '';
+        FEATURES[name].forEach((f, i) => {
+            const b = document.createElement('button'); b.className = 'flip'; b.dataset.fx = 'dots'; b.setAttribute('aria-pressed', 'false');
+            b.style.cssText = `--c:${COL[i % 5]};--an:fa${gi};animation-delay:${i * 70}ms`;
+            b.innerHTML = `<span><span class="face front card"><i class="big fa-solid ${f.i}"></i><h4>${f.t}</h4><p>${f.d}</p></span><span class="face back card"><h4>How to use</h4><p>${f.h}</p></span></span>`;
+            b.onclick = () => b.setAttribute('aria-pressed', b.classList.toggle('on'));
+            g.append(b);
+        });
+    }
+    feature('Build', 0);
+
+    /* ---------- architecture ---------- */
+    const ARCH = [
+        ['fa-hand-pointer', 'Your input', 'Pointer and keyboard events select, drag, resize, rotate and type. Positions are stored on each element and applied as CSS transforms.'],
+        ['fa-object-group', 'Canvas DOM', 'The canvas holds real HTML elements, so what you see is what gets exported. Each top-level item sits in its own block wrapper.'],
+        ['fa-eye', 'Live watcher', 'A MutationObserver notices any change and schedules a code refresh, a layer list refresh and an autosave.'],
+        ['fa-gears', 'Code builders', 'The canvas is copied, editor-only marks are stripped, and the result is turned into an HTML document, a React component, a Vue file or a token list.'],
+        ['fa-hard-drive', 'Storage and export', 'Projects and pages are kept in localStorage. JSZip packs the downloadable project. Nothing is uploaded.']
+    ];
+    ARCH.forEach(([ic, t], i) => {
+        const b = document.createElement('button'); b.className = 'node'; b.style.setProperty('--c', COL[i]); b.dataset.fx = 'ring'; b.dataset.col = COL[i];
+        b.innerHTML = `<i class="fa-solid ${ic}"></i>${t}`;
+        b.onclick = () => arch(i);
+        q('#archNodes').append(b);
+    });
+    function arch(i) {
+        qa('.node', land).forEach((x, k) => x.classList.toggle('on', k === i));
+        const box = q('#archInfo');
+        box.style.setProperty('--c', COL[i]);
+        box.innerHTML = `<h4 style="font-weight:700;font-size:18px;margin-bottom:8px">${i + 1}. ${ARCH[i][1]}</h4><p class="lead" style="max-width:none">${ARCH[i][2]}</p>`;
+        box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+    }
+    arch(0);
+
+    /* ---------- shortcuts ---------- */
+    const KEYS = [['z', 'Undo', 'Ctrl + Z'], ['y', 'Redo', 'Ctrl + Y'], ['s', 'Save project', 'Ctrl + S'], ['d', 'Duplicate', 'Ctrl + D'],
+        ['b', 'Bold (while editing)', 'Ctrl + B'], ['[', 'Send backward', 'Ctrl + ['], [']', 'Bring forward', 'Ctrl + ]'], ['delete', 'Delete element', 'Del'],
+        ['escape', 'Deselect / cancel edit', 'Esc'], ['arrow', 'Nudge 1 px (Shift: 10)', 'Arrows'], ['shift', 'Drag whole block', 'Shift + drag'], ['alt', 'Skip snapping', 'Alt + drag']];
+    q('#keyList').innerHTML = KEYS.map(([k, t, c], i) => `<div class="key" data-k="${k}" data-rv="${['rise', 'zoom', 'flip'][i % 3]}"><span>${t}</span><kbd>${c}</kbd></div>`).join('');
+    addEventListener('keydown', e => {
+        if (body.classList.contains('in-editor')) return;
+        const k = e.key.startsWith('Arrow') ? 'arrow' : e.key.toLowerCase();
+        const el = q(`.key[data-k="${CSS.escape(k)}"]`, land); if (!el) return;
+        el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 450);
+    });
+
+    /* ---------- FAQ ---------- */
+    [['Do I need an account?', 'No. Open the editor and start. Projects are saved in this browser on this computer.'],
+     ['Where is my work stored?', 'In the browser\'s localStorage. Clearing site data removes it, so download a ZIP of anything important. Very large pictures can fill the storage.'],
+     ['Does it need the internet?', 'Yes. Tailwind CSS, Font Awesome, the fonts and the ZIP library load from public CDNs.'],
+     ['What do I do with the React or Vue code?', 'Paste it into a project that has Tailwind CSS v3 and Font Awesome 6 set up. It covers the page you are viewing.'],
+     ['Which device works best?', 'A laptop or desktop with a mouse. The editor uses side panels that need a wide screen.']
+    ].forEach(([h, a]) => {
+        const d = document.createElement('div'); d.className = 'faq'; d.setAttribute('data-rv', 'left');
+        d.innerHTML = `<button aria-expanded="false" data-fx="word">${h}<span>+</span></button><div class="ans"><div><p>${a}</p></div></div>`;
+        d.firstChild.onclick = () => d.firstChild.setAttribute('aria-expanded', d.classList.toggle('on'));
+        q('#faqList').append(d);
+    });
+
+    /* ---------- scroll reveals + progress ---------- */
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { root: land, threshold: .08 });
+    qa('[data-rv]', land).forEach(el => {          // wipe starts fully clipped, so watch its parent instead
+        if (el.dataset.rv !== 'wipe') return io.observe(el);
+        new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { el.classList.add('seen'); o.disconnect(); } }, { root: land }).observe(el.parentElement);
+    });
+    land.addEventListener('scroll', () => {
+        q('#lprog').style.transform = `scaleX(${land.scrollTop / Math.max(1, land.scrollHeight - land.clientHeight)})`;
+        if (land.scrollTop < q('#hero').offsetHeight) startWave();
+    }, { passive: true });
+    addEventListener('resize', startWave);
+
+    /* ---------- click effects: a different one for each kind of control ---------- */
+    function fx(cls, x, y, css = {}, text = '') {
+        const el = document.createElement('span'); el.className = 'fx ' + cls; el.textContent = text;
+        el.style.left = x + 'px'; el.style.top = y + 'px';
+        Object.entries(css).forEach(([k, v]) => el.style.setProperty(k, v));
+        body.append(el); setTimeout(() => el.remove(), 950);
+    }
+    const spray = (x, y, count, dist) => { for (let i = 0; i < count; i++) { const a = i / count * 6.283; fx('dot', x, y, { '--fx': COL[i % 5], '--dx': Math.cos(a) * dist + 'px', '--dy': Math.sin(a) * dist + 'px' }); } };
+    const lines = (x, y, c) => { for (let i = 0; i < 8; i++) fx('line', x, y, { '--fx': c, '--a': i * 45 + 'deg' }); };
+    function effect(kind, x, y, c) {
+        if (calm) return;
+        if (kind === 'ring') fx('ring', x, y, { '--fx': c });
+        else if (kind === 'square') fx('square', x, y, { '--fx': c });
+        else if (kind === 'dots') spray(x, y, 8, 40);
+        else if (kind === 'lines') lines(x, y, c);
+        else if (kind === 'burst') { spray(x, y, 14, 70); fx('ring', x, y, { '--fx': c }); }
+        else if (kind === 'confetti') { spray(x, y, 30, 140); spray(x, y, 18, 80); }
+        else if (kind === 'word') fx('word', x, y - 20, { '--fx': c }, ['nice!', 'got it', 'aha', 'yes!'][Math.random() * 4 | 0]);
+    }
+    addEventListener('pointerdown', e => {
+        last = { x: e.clientX, y: e.clientY };
+        const t = e.target.closest && e.target;
+        if (!t || t.closest('#designCanvas, #selFrame, #selToolbar')) return;       // keep the canvas calm while editing
+        const own = t.closest('[data-fx]');
+        if (own) return effect(own.dataset.fx, e.clientX, e.clientY, own.dataset.col || '#2563eb');
+        if (body.classList.contains('in-editor')) {
+            const zone = [['header', 'ring', '#60a5fa'], ['#leftPanel', 'square', '#60a5fa'], ['#rightPanel', 'lines', '#60a5fa'], ['#formatBar', 'square', '#60a5fa'], ['#canvasToolbar', 'ring', '#fbbf24'], ['#inspectorPanel', 'square', '#60a5fa']]
+                .find(([s]) => t.closest(s));
+            if (zone && t.closest('button')) effect(zone[1], e.clientX, e.clientY, zone[2]);
+        } else effect('ring', e.clientX, e.clientY, '#94a3b8');
+    }, true);
+
+    /* ---------- custom cursor ---------- */
+    if (matchMedia('(pointer: fine)').matches && !calm) {
+        const ring = q('#cur'), dot = q('#curDot');
+        let tx = -99, ty = -99, x = -99, y = -99;
+        body.classList.add('has-cursor');
+        addEventListener('pointermove', e => {
+            tx = e.clientX; ty = e.clientY; dot.style.transform = `translate(${tx}px,${ty}px)`;
+            const t = e.target; if (!t.closest) return;
+            if (body.classList.contains('in-editor')) {
+                ring.dataset.c = t.closest('#canvasWrapper') || body.classList.contains('is-dragging') ? 'none' : t.closest('#leftPanel') ? 'panel' : t.closest('#rightPanel') ? 'code' : t.closest('header') ? 'head' : '';
+                ring.classList.remove('hot');
+            } else {
+                const s = t.closest('[data-cur]'); ring.dataset.c = s ? s.dataset.cur : 'ring';
+                ring.classList.toggle('hot', !!t.closest('button, a, input'));
+            }
+        });
+        addEventListener('pointerdown', () => ring.classList.add('down'));
+        addEventListener('pointerup', () => ring.classList.remove('down'));
+        (function follow() { x += (tx - x) * .2; y += (ty - y) * .2; ring.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(follow); })();
+    }
+
+    show(location.hash === '#editor');
+    })();
     </script>
 </body>
 </html>
